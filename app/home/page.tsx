@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "./home.css";
+import ParticleDrift from "./particle-drift";
 
 export const metadata: Metadata = {
   title: "c:\\> deploy | KJDC 19th Graduation Exhibition",
@@ -28,6 +29,7 @@ export default function ExhibitionHome() {
         </header>
 
         <main className="exhibition-hero" id="exhibition">
+          <ParticleDrift />
           <div className="exhibition-title">
             <p>KJDC 19th GRADUATION EXHIBITION</p>
             <h1>{"c:\\> deploy"}</h1>

@@ -82,10 +82,14 @@
   position: relative;
   flex: 1;
   min-height: 420px;
-  margin: 0 100px;
+  margin: 0;
+  padding: 0 100px;
+  isolation: isolate;
 }
 
 .exhibition-title {
+  position: relative;
+  z-index: 1;
   padding-top: max(64px, calc(50svh - 436px));
 }
 
@@ -107,8 +111,9 @@
 
 .exhibition-dates {
   position: absolute;
+  z-index: 1;
   bottom: 110px;
-  left: 0;
+  left: 100px;
   display: flex;
   flex-direction: column;
   gap: 35.9px;
@@ -187,7 +192,8 @@
 @media (max-width: 1100px) {
   .exhibition-header { gap: 32px; padding: 0 40px; }
   .exhibition-navigation { gap: 28px; }
-  .exhibition-hero { margin: 0 40px; }
+  .exhibition-hero { padding: 0 40px; }
+  .exhibition-dates { left: 40px; }
 }
 
 @media (max-width: 700px) {
@@ -201,11 +207,11 @@
   .exhibition-navigation button { font-size: 14px; }
   .exhibition-logo { font-size: 21px; }
   .exhibition-guestbook { font-size: 11px; }
-  .exhibition-hero { margin: 0 24px; }
+  .exhibition-hero { padding: 0 24px; }
   .exhibition-title { padding-top: 64px; }
   .exhibition-title p { font-size: 14px; }
   .exhibition-title h1 { font-size: 38px; }
-  .exhibition-dates { bottom: 64px; }
+  .exhibition-dates { bottom: 64px; left: 24px; }
   .exhibition-footer { padding: 24px; }
   .exhibition-copyright { font-size: 11px; line-height: 20px; }
 }
