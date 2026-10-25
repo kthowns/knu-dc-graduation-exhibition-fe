@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type AnimationEvent, type CSSProperties } from "react";
+import { useRouter } from "next/navigation";
 
 const messages = [
   { text: "> git pull origin graduation - 2026", delay: "1.4s", duration: "0.31185s" },
@@ -9,6 +12,21 @@ const messages = [
 ];
 
 export default function Home() {
+  const router = useRouter();
+  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    router.prefetch("/home");
+    return () => {
+      if (navigationTimer.current !== null) clearTimeout(navigationTimer.current);
+    };
+  }, [router]);
+
+  function finishIntro(event: AnimationEvent<HTMLParagraphElement>) {
+    if (event.target !== event.currentTarget || event.animationName !== "terminal-type") return;
+    if (navigationTimer.current !== null) return;
+    navigationTimer.current = setTimeout(() => router.replace("/home"), 1000);
+  }
   return (
     <main className="intro-shell">
       <div className="intro-scene">
@@ -29,7 +47,7 @@ export default function Home() {
                 "--typing-steps": text.length + (result?.length ?? 0),
               } as CSSProperties}
             >
-              <p className="terminal-message">
+              <p className="terminal-message" onAnimationEnd={index === messages.length - 1 ? finishIntro : undefined}>
                 {text}<span className="terminal-result">{result}</span>
                 {index === messages.length - 1 && <span className="terminal-cursor" aria-hidden="true" />}
               </p>
