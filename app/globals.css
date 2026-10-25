@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f3f4f6;
   --foreground: #171717;
+  --label-off: #ff483c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-orbitron), Arial, Helvetica, sans-serif;
+}
+
+.intro-shell {
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 32.91015625svh 16px 48px;
+}
+
+.intro-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 276px;
+  gap: 40px;
+}
+
+.intro-folder {
+  position: relative;
+  width: 210px;
+  height: 153px;
+  flex-shrink: 0;
+}
+
+.intro-folder img {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  max-width: none;
+}
+
+.intro-folder-idle {
+  animation: folder-idle 1s ease-in-out 0s both;
+}
+
+.intro-folder-active,
+.intro-folder-glow {
+  opacity: 0;
+  animation: folder-active 1s ease-in-out 0s both;
+}
+
+.intro-folder .intro-folder-glow {
+  top: -11px;
+  left: -11px;
+}
+
+@keyframes folder-idle {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes folder-active {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+.intro-label {
+  width: 276px;
+  margin: 0;
+  color: var(--label-off);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 20.4px;
+  letter-spacing: 0.08px;
+  white-space: nowrap;
+}
+
+@media (max-width: 307px) {
+  .intro-scene {
+    transform: scale(0.8);
+    transform-origin: top center;
+  }
+}
+
+.intro-terminal {
+  width: 284px;
+  align-self: center;
+  margin-top: 16.6px;
+  display: flex;
+  flex-direction: column;
+  gap: 16.9px;
+  color: #726e67;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22.1px;
+  letter-spacing: 0.08px;
+}
+
+.terminal-row {
+  width: calc(var(--typing-steps) * (1ch + 0.08px) + 8px);
+  max-width: 100%;
+  height: 22.1px;
+}
+
+.terminal-message {
+  width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: terminal-type var(--typing-duration) steps(var(--typing-steps), end) var(--typing-delay) both;
+}
+
+.terminal-result {
+  color: var(--label-off);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -1px;
+  background: var(--label-off);
+  animation: terminal-blink 1s step-end infinite;
+}
+
+@keyframes terminal-type {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
