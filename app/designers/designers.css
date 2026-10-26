@@ -34,7 +34,7 @@
 .designers-sort:focus-visible, .designers-search button:focus-visible, .designers-empty button:focus-visible { outline: 2px solid var(--label-off); outline-offset: 4px; }
 .designers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 38px; row-gap: 46px; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
 .designers-grid > li { min-width: 0; }
-.designer-card { width: 220px; max-width: 100%; margin-inline: auto; text-align: center; border-radius: 10px; }
+.designer-card { display: block; width: 220px; max-width: 100%; margin-inline: auto; text-align: center; border-radius: 10px; color: inherit; text-decoration: none; }
 .designer-folder { position: relative; width: 330px; height: 242px; zoom: 0.666666667; }
 .designer-folder-outline, .designer-folder-active { position: absolute; left: 0; top: 0; max-width: none; }
 .designer-folder-glow { position: absolute; top: -3px; left: -5px; max-width: none; }

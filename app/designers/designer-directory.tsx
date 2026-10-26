@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { designers, selectDesigners, type Major } from "./designers";
 import DirectoryControls from "./directory-controls";
@@ -43,7 +44,7 @@ export default function DesignerDirectory() {
           <ul className="designers-grid">
             {visibleDesigners.map((designer) => (
               <li key={designer.id}>
-                <article className="designer-card" tabIndex={0} aria-label={`${designer.name}, ${designer.major === "VISUAL" ? "시각" : "제품"} 디자인`}>
+                <Link className="designer-card" href={`/designers/${designer.id}`} aria-label={`${designer.name}, ${designer.major === "VISUAL" ? "시각" : "제품"} 디자인 상세 보기`}>
                   <div className="designer-folder" aria-hidden="true">
                     <Image className="designer-folder-outline" src="/images/designers/folder-outline.svg" width={330} height={242} alt="" />
                     <Image className="designer-folder-glow" src="/images/designers/folder-glow.svg" width={339} height={249} alt="" />
@@ -52,7 +53,7 @@ export default function DesignerDirectory() {
                   </div>
                   <h2>{designer.name}</h2>
                   <p>{designer.englishName}</p>
-                </article>
+                </Link>
               </li>
             ))}
           </ul>
