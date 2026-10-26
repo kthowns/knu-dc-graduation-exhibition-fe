@@ -1,4 +1,4 @@
-﻿.about-page {
+.about-page {
   background: var(--background);
   color: #111318;
   font-family: var(--font-pretendard), sans-serif;
@@ -11,7 +11,6 @@
 .about-page a:focus-visible { outline: 2px solid #ff483c; outline-offset: 5px; }
 .about-page a:hover { color: #ff483c; }
 .about-page .exhibition-logo { color: #ff483c; }
-.about-page .exhibition-header::after { background-image: url("/assets/about/header-line.svg"); }
 .about-page .exhibition-copyright { margin-top: 6px; }
 
 .about-section { position: relative; min-height: 828px; }
@@ -62,7 +61,7 @@
 .about-teams { margin-top: 40.6px; }
 .about-team { min-height: 121px; }
 .about-team h3 { font-size: 24px; font-weight: 700; line-height: 40.8px; letter-spacing: -0.192px; }
-.about-team ul { display: grid; grid-template-columns: repeat(5, 107px); gap: 0; list-style: none; margin: 3.2px 0 0; padding: 12px 0 0; background: url("/assets/about/divider.svg") repeat-x left top; font-size: 16px; line-height: 24px; }
+.about-team ul { display: grid; grid-template-columns: repeat(5, 107px); gap: 0; list-style: none; margin: 3.2px 0 0; padding: 12px 0 0; background: url("/images/about/divider.svg") repeat-x left top; font-size: 16px; line-height: 24px; }
 
 .about-section-navigation { position: absolute; right: 32px; top: calc(50% - 62px); width: 12px; height: 124px; }
 .about-section-navigation > img { display: block; }

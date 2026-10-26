@@ -31,9 +31,9 @@ export default function Home() {
     <main className="intro-shell">
       <div className="intro-scene">
         <div className="intro-folder" aria-hidden="true">
-          <Image className="intro-folder-idle" src="/assets/intro-folder-outline.svg" alt="" width={212} height={155} preload />
-          <Image className="intro-folder-glow" src="/assets/intro-folder-glow.svg" alt="" width={232} height={175} preload />
-          <Image className="intro-folder-active" src="/assets/intro-folder-red-outline.svg" alt="" width={212} height={155} preload />
+          <Image className="intro-folder-idle" src="/images/intro/intro-folder-outline.svg" alt="" width={212} height={155} preload />
+          <Image className="intro-folder-glow" src="/images/intro/intro-folder-glow.svg" alt="" width={232} height={175} preload />
+          <Image className="intro-folder-active" src="/images/intro/intro-folder-red-outline.svg" alt="" width={212} height={155} preload />
         </div>
         <h1 className="intro-label">{"c:\\> deploy"}</h1>
         <div className="intro-terminal" aria-label="Deployment progress">

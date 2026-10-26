@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 
 const sections = [
   { id: "introduction", label: "전시 소개" },
@@ -11,7 +11,7 @@ const sections = [
 export default function SectionNavigation({ current }: { current: string }) {
   return (
     <nav className="about-section-navigation" aria-label="About 섹션 이동">
-      <Image src={`/assets/about/section-${current}.svg`} width={12} height={124} alt="" aria-hidden="true" />
+      <Image src={`/images/about/section-${current}.svg`} width={12} height={124} alt="" aria-hidden="true" />
       {sections.map(({ id, label }, index) => (
         <a key={id} href={`#${id}`} aria-label={label} aria-current={id === current ? "location" : undefined} style={{ top: index * 28 - 6 }}>
           <span>{label}</span>

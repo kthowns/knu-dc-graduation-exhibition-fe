@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Public files
+
+Static file URLs start at `/`, without the `public` prefix.
+
+```text
+public/
+  fonts/             # Font files and licenses
+  images/
+    shared/          # Shared branding, icons, dividers, and placeholders
+    intro/           # Intro animation images and source artwork
+    about/           # Exhibition posters, campus map, and section navigation
+    designers/       # Designer frame images
+```
+
+Use lowercase kebab-case for image filenames. Keep shared images in `images/shared`
+and page-specific images in the matching page directory. Retain distinct source
+artwork, such as `images/about/poster-original.png`, separately from the displayed image.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

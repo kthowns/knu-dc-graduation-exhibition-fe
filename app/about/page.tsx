@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
 import SectionNavigation from "./section-navigation";
@@ -43,7 +43,7 @@ export default function AboutPage() {
         <section className="about-section about-introduction" id="introduction" aria-labelledby="about-title">
           <div className="about-container about-introduction-grid">
             <div className="about-introduction-image">
-              <Image src="/assets/image-place-holder.png" fill sizes="(max-width: 900px) 90vw, 715px" alt="전시 소개 이미지 준비 중" preload />
+              <Image src="/images/shared/image-placeholder.png" fill sizes="(max-width: 900px) 90vw, 715px" alt="전시 소개 이미지 준비 중" preload />
             </div>
             <div className="about-introduction-copy">
               <h1 id="about-title">{"c:\\>deploy"}</h1>
@@ -80,8 +80,8 @@ export default function AboutPage() {
                 </div>
               </dl>
             </div>
-            <a className="about-poster" href="/assets/about/poster.png" target="_blank" rel="noreferrer" aria-label="졸업전시회 포스터 원본 보기">
-              <Image src="/assets/about/poster.png" width={522} height={739} sizes="(max-width: 900px) 85vw, 522px" alt="제19회 디자인컨버전스학과 졸업전시회 c:\> deploy 포스터. 2026년 11월 12일부터 18일까지, 천안캠퍼스 10공학관 1층 다목적홀." />
+            <a className="about-poster" href="/images/about/poster.png" target="_blank" rel="noreferrer" aria-label="졸업전시회 포스터 원본 보기">
+              <Image src="/images/about/poster.png" width={522} height={739} sizes="(max-width: 900px) 85vw, 522px" alt="제19회 디자인컨버전스학과 졸업전시회 c:\> deploy 포스터. 2026년 11월 12일부터 18일까지, 천안캠퍼스 10공학관 1층 다목적홀." />
             </a>
           </div>
           <SectionNavigation current="schedule" />
@@ -94,7 +94,7 @@ export default function AboutPage() {
               <h2 id="directions-title">오시는 길</h2>
               <address>충청남도 천안시 서북구 천안대로 1223-24<br />10공학관 1층 다목적홀 (31080)</address>
               <a className="about-phone" href="tel:0415219400">
-                <Image src="/assets/about/phone.svg" width={14.2502} height={14.25} alt="" />
+                <Image src="/images/about/phone.svg" width={14.2502} height={14.25} alt="" />
                 041-521-9400
               </a>
             </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
           <SectionNavigation current="committee" />
         </section>
       </main>
-      <ExhibitionFooter about />
+      <ExhibitionFooter />
     </div>
   );
 }
