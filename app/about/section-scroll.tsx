@@ -11,6 +11,61 @@ export default function SectionScroll() {
     let unlockTimer: ReturnType<typeof setTimeout>;
     let wheelDistance = 0;
     let lastWheelAt = 0;
+    let touchStart: { x: number; y: number; sectionIndex: number; moved: boolean } | null = null;
+
+    function nearestSectionIndex() {
+      return sections.reduce((nearest, section, index) => {
+        return Math.abs(section.getBoundingClientRect().top) < Math.abs(sections[nearest].getBoundingClientRect().top)
+          ? index : nearest;
+      }, 0);
+    }
+
+    function moveToSection(section: HTMLElement) {
+      scrollLocked = true;
+      animationEndsAt = performance.now() + (reducedMotion.matches ? 0 : 800);
+      section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+      unlockAfterGesture();
+    }
+
+    function onTouchStart(event: TouchEvent) {
+      touchStart = null;
+      if (event.touches.length !== 1 || !(event.target instanceof Element)) return;
+      if (!event.target.closest(".about-section")) return;
+      if (event.target.closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+
+      const touch = event.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY, sectionIndex: nearestSectionIndex(), moved: false };
+    }
+
+    function onTouchMove(event: TouchEvent) {
+      // 두 손가락 확대와 가로 제스처는 브라우저의 기본 동작을 유지한다.
+      if (event.touches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+      if (!touchStart) return;
+      const touch = event.touches[0];
+      const distanceY = touchStart.y - touch.clientY;
+      const distanceX = touchStart.x - touch.clientX;
+      if (Math.abs(distanceY) <= Math.abs(distanceX)) return;
+
+      if (touchStart.moved || scrollLocked) {
+        if (event.cancelable) event.preventDefault();
+        return;
+      }
+      const nextSection = sections[touchStart.sectionIndex + Math.sign(distanceY)];
+      // 첫 섹션 위와 마지막 섹션 아래에서는 일반 스크롤을 허용한다.
+      if (!nextSection) return;
+      if (event.cancelable) event.preventDefault();
+      if (Math.abs(distanceY) < 32) return;
+
+      touchStart.moved = true;
+      moveToSection(nextSection);
+    }
+
+    function onTouchEnd() {
+      touchStart = null;
+    }
 
     // 콘텐츠의 자연 높이를 기준으로 축소하여 내부 스크롤 없이 한 화면에 맞춘다.
     function fitSections() {
@@ -57,10 +112,7 @@ export default function SectionScroll() {
       }
 
       const direction = Math.sign(event.deltaY);
-      const currentIndex = sections.reduce((nearest, section, index) => {
-        const distance = Math.abs(section.getBoundingClientRect().top);
-        return distance < Math.abs(sections[nearest].getBoundingClientRect().top) ? index : nearest;
-      }, 0);
+      const currentIndex = nearestSectionIndex();
       const currentSection = sections[currentIndex];
       if (!currentSection) return;
       // 마지막 섹션 아래의 푸터와 첫 섹션 위의 헤더는 일반 스크롤로 접근한다.
@@ -76,17 +128,22 @@ export default function SectionScroll() {
       if (Math.abs(wheelDistance) < 12) return;
 
       wheelDistance = 0;
-      scrollLocked = true;
-      animationEndsAt = now + (reducedMotion.matches ? 0 : 800);
-      nextSection.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
-      unlockAfterGesture();
+      moveToSection(nextSection);
     }
 
     window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
       clearTimeout(unlockTimer);
       resizeObserver.disconnect();
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
     };
   }, []);
 
