@@ -36,7 +36,7 @@ docker compose -f compose.local.yml down
 5. 패키지 읽기 권한이 있는 GHCR_USERNAME, GHCR_PAT secrets를 등록한다. 배포 스크립트가 서버에서 GHCR에 로그인한다.
 6. Nginx 도메인·TLS·프록시를 구성한다. 이 초안은 Nginx를 생성하거나 외부 HTTPS 응답을 검증하지 않는다. 스트리밍 응답을 위해 프록시 버퍼링 설정도 확인한다.
 
-Nginx 컨테이너를 `dc-exhibition-fe-net`에 연결하면 `dc-exhibition-fe:3000`으로 접근할 수 있다. 백엔드는 아직 연결하지 않았으므로 API 주소를 임의로 확정하지 않는다.
+Nginx 컨테이너를 `dc-exhibition-fe-net`에 연결하면 `dc-exhibition-fe:3000`으로 접근할 수 있다. 백엔드 주소는 서버에서 접근 가능한 주소를 `API_BASE_URL`로 지정한다.
 
 ## GitHub 설정
 
@@ -58,6 +58,14 @@ Compose 복사와 SSH 실행은 `appleboy/scp-action`, `appleboy/ssh-action`을 
 GHCR 게시에는 기본 `GITHUB_TOKEN`과 워크플로의 `packages: write` 권한을 사용한다. 조직 정책에 따른 Packages 게시 허용 여부도 확인한다. 이미지 주소는 `ghcr.io/<소문자 owner>/<소문자 repository>/<IMAGE_NAME>:latest`이며, `IMAGE_NAME`은 Repository secret으로 등록한다. 빌드와 배포에 `latest` 태그만 사용한다. 배포할 때마다 서버에서 이미지를 pull하여 갱신한다.
 
 ## 환경변수와 비밀값
+
+### About API
+
+- `ENV_FILE` secret에 `API_BASE_URL`을 포함한다. 값은 `/api/v1`을 제외한 백엔드 주소다 (예: `http://backend:8080`).
+- Next.js 서버가 교수 전체 목록과 위원회 팀·팀원을 요청마다 조회한다. 브라우저 공개 변수와 인증 토큰은 사용하지 않는다.
+- 교수 목록은 모든 페이지를 조회하며 캠퍼스 필터를 사용하지 않는다. 연구실 주소가 `없음`이면 캠퍼스·연구실·연락처 대신 기존 외래교수 표시를 유지한다.
+- API 오류·빈 목록은 각 섹션에서 표시한다. 샘플 명단으로 대체하지 않는다.
+- 빌드 시 백엔드 연결은 필요하지 않다. 실행 시 프런트엔드 컨테이너에서 백엔드에 접근 가능해야 한다.
 
 ### 페이지별 준비 중 모드
 

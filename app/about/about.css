@@ -12,6 +12,7 @@
 .about-page a:hover { color: #ff483c; }
 .about-page .exhibition-logo { color: #ff483c; }
 .about-page .exhibition-copyright { margin-top: 6px; }
+.about-data-status { margin-top: 40px !important; color: #726e67; font-size: 16px; line-height: 24px; }
 
 .about-page > .exhibition-header { position: absolute; inset: 0 0 auto; z-index: 2; }
 .about-section { position: relative; display: flex; align-items: center; height: 100svh; min-height: 0; padding-block: 16px; box-sizing: border-box; overflow: clip; }
@@ -52,7 +53,6 @@
 .about-phone { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 16px; line-height: 24px; width: fit-content; }
 
 .about-faculty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
-.about-faculty-column { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .about-professor { border-top: 4px solid #ff483c; border-radius: 2px 2px 0 0; padding-top: 4px; }
 .about-professor h3 { font-size: 18px; font-weight: 600; line-height: 30.6px; }
 .about-professor-field { margin-top: 4px !important; color: #726e67; font-family: var(--font-jetbrains-mono), var(--font-pretendard), monospace; font-size: 13px; line-height: 22.1px; overflow-wrap: anywhere; }
@@ -116,7 +116,6 @@ html:has(.about-page) { scroll-behavior: smooth; }
   .about-schedule-details > div { gap: 12px; }
   .about-opening-hours div { gap: 28px; }
   .about-faculty-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-faculty-column { gap: 32px; }
   .about-professor { min-height: 0; }
   .about-professor-contact p { font-size: 16px; }
   .about-team ul { column-gap: 12px; row-gap: 8px; grid-template-columns: repeat(3, 1fr); font-size: 14px; }
