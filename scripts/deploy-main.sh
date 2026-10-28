@@ -5,7 +5,12 @@ cd "${WORK_DIRECTORY:?WORK_DIRECTORY is required}"
 : "${GHCR_USERNAME:?GHCR_USERNAME is required}"
 : "${GHCR_PAT:?GHCR_PAT is required}"
 
-printf '%s' "$GHCR_PAT" | docker login ghcr.io --username "$GHCR_USERNAME" --password-stdin
+compose() {
+  sudo -n docker compose --env-file .env -f compose.prod.yml "$@"
+}
 
-docker compose --env-file .env -f compose.prod.yml pull frontend
-docker compose --env-file .env -f compose.prod.yml up -d --no-build --pull never frontend
+printf '%s' "${GHCR_PAT:?GHCR_PAT is required}" \
+  | sudo -n docker login ghcr.io --username "${GHCR_USERNAME:?GHCR_USERNAME is required}" --password-stdin
+
+compose pull dc-exhibition-fe
+compose up -d --no-build --pull never dc-exhibition-fe

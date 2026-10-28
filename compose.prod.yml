@@ -1,7 +1,8 @@
 name: dc-exhibition-fe
 
 services:
-  frontend:
+  dc-exhibition-fe:
+    container_name: dc-exhibition-fe
     # The workflow selects the latest GHCR image.
     image: ${REGISTRY:?REGISTRY is required}/${REPOSITORY:?REPOSITORY is required}/${IMAGE_NAME:?IMAGE_NAME is required}:latest
     init: true
@@ -13,10 +14,9 @@ services:
       HOSTNAME: 0.0.0.0
       PORT: "3000"
       NEXT_TELEMETRY_DISABLED: "1"
+    # Host Nginx terminates TLS and proxies to this loopback-only port.
     ports:
-      - "3000:3000"
-    networks:
-      - dc-exhibition-fe-net
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
     healthcheck:
       test:
         - CMD
@@ -37,7 +37,3 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-
-networks:
-  dc-exhibition-fe-net:
-    external: true
