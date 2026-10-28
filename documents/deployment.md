@@ -23,7 +23,7 @@ docker compose -f compose.local.yml logs -f frontend
 docker compose -f compose.local.yml down
 ```
 
-기본 주소는 `http://localhost:3100`이다. 로컬은 `FRONTEND_PORT`로 호스트 포트를 변경한다. 운영은 `3000:3000`으로 고정한다. 둘 다 필수 `.env` 파일과 `restart: unless-stopped`를 사용한다. 로컬·운영은 다른 Compose 프로젝트 이름을 사용한다.
+기본 주소는 `http://localhost:3000`이다. 로컬·운영 모두 포트를 `3000:3000`으로 고정한다. 개발 서버와 로컬 Docker는 포트가 겹치므로 하나씩 실행한다. 둘 다 필수 `.env` 파일과 `restart: unless-stopped`를 사용한다. 로컬·운영은 다른 Compose 프로젝트 이름을 사용한다.
 
 ## 서버 사전 준비
 
@@ -59,8 +59,22 @@ GHCR 게시에는 기본 `GITHUB_TOKEN`과 워크플로의 `packages: write` 권
 
 ## 환경변수와 비밀값
 
+### 페이지별 준비 중 모드
+
+운영의 `ENV_FILE` secret에 다음 값을 추가한다. 로컬에서 설정하지 않거나 `false`로 두면 모든 페이지가 열린다.
+
+```dotenv
+MAINTENANCE_MODE=true
+MAINTENANCE_OPEN_PATHS=/home,/about
+```
+
+준비 중 모드에서도 `/home`, `/about`은 공개된다. 다른 페이지는 스플래시로 이동하고 애니메이션 종료 후 “현재 준비 중입니다.”와 공개된 페이지 링크를 표시한다. 일반 `/` 진입은 홈이 공개되어 있으면 기존처럼 애니메이션 후 홈으로 이동한다. 홈을 허용 목록에서 빼면 일반 진입도 준비 중 문구에서 멈춘다.
+
+허용 목록은 쉼표로 구분하는 정확한 경로다. `/designers`만 추가하면 목록만 공개하며, `/designers/*`를 추가하면 상세 경로도 공개한다. 목록을 빈 값으로 두면 스플래시만 공개한다. 설정은 빌드 시 고정하지 않고 서버 실행 시 읽는다. ENV_FILE 수정 후 워크플로 재실행으로 반영한다.
+
+정적 이미지·폰트·Next.js 리소스는 계속 제공한다. 컨테이너 헬스 체크는 페이지 공개 여부와 무관한 `/api/health`를 사용한다.
+
 - `.env`: ENV_FILE secret의 앱 실행 설정에 워크플로가 `REGISTRY`, `REPOSITORY`, `IMAGE_NAME`을 추가하여 업로드한다. Compose는 이 세 값을 파일에서 읽어 이미지 주소를 구성한다. 저장소와 Docker 빌드에서 제외한다.
-- `FRONTEND_PORT`: 로컬 Compose의 호스트 포트. 기본값은 3100이며 운영에는 적용하지 않는다.
 - `NEXT_PUBLIC_*`는 아직 사용하지 않는다. 도입하면 빌드 시 주입해야 하며 Compose 실행 환경만으로 브라우저 값을 바꿀 수 없다.
 - 서버 전용 변수도 정적 생성 과정에서 읽으면 빌드 시 필요하므로 API 연동 때 다시 확인한다.
 
@@ -80,7 +94,6 @@ docker compose --env-file .env -f compose.prod.yml up -d --no-build --pull never
 - 실제 서버 아키텍처·사양·SSH 접속 방식과 프록시 위치.
 - GHCR 공개/비공개 여부, 운영 도메인과 HTTPS 검증 URL.
 - 백엔드 접근 네트워크와 `API_BASE_URL`.
-- 현재 `/home` 기반 헬스 체크를 별도 엔드포인트로 분리할지 여부.
 - 외부 액션의 버전 태그를 검증된 커밋 SHA로 고정할지 여부와 업데이트 정책.
 
 아직 GitHub에서 실제 워크플로를 실행하거나 서버 배포를 수행하지 않았다.

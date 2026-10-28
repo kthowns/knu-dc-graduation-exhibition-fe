@@ -1,60 +1,33 @@
-"use client";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import Intro from "./components/intro";
+import { getMaintenanceSettings, isPageOpen } from "../lib/maintenance";
 
-import Image from "next/image";
-import { useEffect, useRef, type AnimationEvent, type CSSProperties } from "react";
-import { useRouter } from "next/navigation";
-
-const messages = [
-  { text: "> git pull origin graduation - 2026", delay: "1.4s", duration: "0.31185s" },
-  { text: "> installing 22 designers ...... ", result: "ok", delay: "2.21185s", duration: "0.28875s" },
-  { text: "> compiling projects ...... ", result: "ok", delay: "3.1006s", duration: "0.2541s" },
-  { text: "> deploy complete. ", result: "welcome.", delay: "4.0547s", duration: "0.2541s" },
-];
-
-export default function Home() {
-  const router = useRouter();
-  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    router.prefetch("/home");
-    return () => {
-      if (navigationTimer.current !== null) clearTimeout(navigationTimer.current);
-    };
-  }, [router]);
-
-  function finishIntro(event: AnimationEvent<HTMLParagraphElement>) {
-    if (event.target !== event.currentTarget || event.animationName !== "terminal-type") return;
-    if (navigationTimer.current !== null) return;
-    navigationTimer.current = setTimeout(() => router.replace("/home"), 1000);
-  }
+async function ConfiguredIntro({ searchParams }: PageProps<"/">) {
+  await connection();
+  const query = await searchParams;
+  const settings = getMaintenanceSettings();
+  const cameFromBlockedPage = query.preparing === "1";
+  const showMaintenanceMessage = settings.enabled && cameFromBlockedPage;
+  const canNavigateToHome = isPageOpen("/home", settings) && !showMaintenanceMessage;
+  const pages = [
+    { href: "/home", label: "홈" },
+    { href: "/about", label: "전시 소개" },
+    { href: "/designers", label: "디자이너" },
+  ];
+  const openPages = pages.filter((page) => isPageOpen(page.href, settings));
   return (
-    <main className="intro-shell">
-      <div className="intro-scene">
-        <div className="intro-folder" aria-hidden="true">
-          <Image className="intro-folder-idle" src="/images/intro/intro-folder-outline.svg" alt="" width={212} height={155} preload />
-          <Image className="intro-folder-glow" src="/images/intro/intro-folder-glow.svg" alt="" width={232} height={175} preload />
-          <Image className="intro-folder-active" src="/images/intro/intro-folder-red-outline.svg" alt="" width={212} height={155} preload />
-        </div>
-        <h1 className="intro-label">{"c:\\> deploy"}</h1>
-        <div className="intro-terminal" aria-label="Deployment progress">
-          {messages.map(({ text, result, delay, duration }, index) => (
-            <div
-              className="terminal-row"
-              key={text}
-              style={{
-                "--typing-delay": delay,
-                "--typing-duration": duration,
-                "--typing-steps": text.length + (result?.length ?? 0),
-              } as CSSProperties}
-            >
-              <p className="terminal-message" onAnimationEnd={index === messages.length - 1 ? finishIntro : undefined}>
-                {text}<span className="terminal-result">{result}</span>
-                {index === messages.length - 1 && <span className="terminal-cursor" aria-hidden="true" />}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </main>
+    <Intro
+      canNavigateToHome={canNavigateToHome}
+      openPages={openPages}
+    />
+  );
+}
+
+export default function Page(props: PageProps<"/">) {
+  return (
+    <Suspense fallback={<main className="intro-shell" aria-label="불러오는 중" />}>
+      <ConfiguredIntro {...props} />
+    </Suspense>
   );
 }
