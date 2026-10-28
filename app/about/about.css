@@ -46,7 +46,7 @@
 .about-poster img { display: block; width: 100%; height: auto; }
 
 .about-directions-grid { display: grid; grid-template-columns: minmax(0, 610fr) minmax(0, 400fr); align-items: center; gap: 64px; }
-.about-campus-map { display: block; width: 100%; height: 60svh; align-self: center; overflow: hidden; font-family: var(--font-pretendard), sans-serif; }
+.about-campus-map { display: block; width: 100%; height: 66svh; align-self: center; overflow: hidden; font-family: var(--font-pretendard), sans-serif; }
 .about-directions-copy { min-width: 0; }
 .about-directions-copy address { margin-top: 40.6px; font-size: 16px; line-height: 24px; font-style: normal; }
 .about-phone { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 16px; line-height: 24px; width: fit-content; }
