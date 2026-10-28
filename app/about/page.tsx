@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Suspense } from "react";
+import { FacultyContent, CommitteeContent, SectionStatus } from "./api-sections";
 import type { Metadata } from "next";
 import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
 import SectionNavigation from "./section-navigation";
@@ -10,30 +12,6 @@ export const metadata: Metadata = {
   title: "About",
   description: "제19회 공주대학교 디자인컨버전스학과 졸업전시회 소개, 전시 일정과 오시는 길, 지도교수 및 졸업준비위원회 안내.",
 };
-
-const facultyColumns = [
-  [
-    { name: "이동석", field: "제품 디자인,환경 디자인", room: "306", email: "lee914@kongju.ac.kr" },
-    { name: "신익수", field: "프로덕트디자인,서비스디자인", room: "309", email: "romeogt@kongju.ac.kr" },
-    { name: "윤진영", field: "산업 디자인,사용자경험 디자인" },
-  ],
-  [
-    { name: "박유선", field: "그래픽 디자인,감성 디자인", room: "305", email: "arizen@kongju.ac.kr" },
-    { name: "이주회", field: "디지털공간디자인,AI기반디자인", room: "304", email: "juhaelee@kongju.ac.kr" },
-  ],
-  [
-    { name: "이정윤", field: "시각디자인", room: "310", email: "jeoung86@kongju.ac.kr" },
-    { name: "김온", field: "AI기반 디자인" },
-  ],
-];
-
-const teams = [
-  { name: "졸준위", members: ["김서연", "오시현", "정지윤"] },
-  { name: "포스터팀", members: ["이인서", "김민경", "임채안", "최다이", "최은률"] },
-  { name: "홍보팀", members: ["이은영", "나혜은", "서예진", "오지윤", "하태영"] },
-  { name: "웹팀", members: ["김채린", "신민경", "정이담", "목지현"] },
-  { name: "인테리어팀", members: ["이은영", "강정훈", "김훤", "임유림", "전수호"] },
-];
 
 export default function AboutPage() {
   return (
@@ -107,24 +85,9 @@ export default function AboutPage() {
         <section className="about-section about-faculty" id="faculty" aria-labelledby="faculty-title">
           <div className="about-container">
             <h2 id="faculty-title">지도교수</h2>
-            <div className="about-faculty-grid">
-              {facultyColumns.map((column, index) => (
-                <div className="about-faculty-column" key={index}>
-                  {column.map((professor) => (
-                    <article className="about-professor" key={professor.name}>
-                      <h3>{professor.name} 교수님</h3>
-                      <p className="about-professor-field">{`// ${professor.field}`}</p>
-                      {professor.room ? (
-                        <div className="about-professor-contact">
-                          <p>공주대학교 천안캠<br />제 2공학관 {professor.room}호</p>
-                          <a href={`mailto:${professor.email}`}>{professor.email}</a>
-                        </div>
-                      ) : <p className="about-professor-external">외래교수님</p>}
-                    </article>
-                  ))}
-                </div>
-              ))}
-            </div>
+            <Suspense fallback={<SectionStatus>지도교수 정보를 불러오는 중입니다.</SectionStatus>}>
+              <FacultyContent />
+            </Suspense>
           </div>
           <SectionNavigation current="faculty" />
         </section>
@@ -132,14 +95,9 @@ export default function AboutPage() {
         <section className="about-section about-committee" id="committee" aria-labelledby="committee-title">
           <div className="about-container">
             <h2 id="committee-title">졸업준비위원회</h2>
-            <div className="about-teams">
-              {teams.map((team) => (
-                <section className="about-team" key={team.name} aria-label={team.name}>
-                  <h3>{team.name}</h3>
-                  <ul>{team.members.map((name) => <li key={name}>{name}</li>)}</ul>
-                </section>
-              ))}
-            </div>
+            <Suspense fallback={<SectionStatus>졸업준비위원회 정보를 불러오는 중입니다.</SectionStatus>}>
+              <CommitteeContent />
+            </Suspense>
           </div>
           <SectionNavigation current="committee" />
         </section>

@@ -62,6 +62,7 @@ node scripts/run-local.mjs
 
 | 변수 | 기본값 | 용도 |
 | --- | --- | --- |
+| `API_BASE_URL` | 설정 필요 | 서버 전용 백엔드 주소 · `/api/v1` 제외 |
 | `MAINTENANCE_MODE` | `false` | 준비 중 모드 활성화 |
 | `MAINTENANCE_OPEN_PATHS` | 빈 값 | 준비 중 모드에서 공개할 경로 |
 
