@@ -15,78 +15,6 @@
   min-height: 100svh;
 }
 
-.exhibition-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100px;
-  gap: 54px;
-  padding: 0 100px;
-}
-
-.exhibition-header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: url("/images/shared/header-line.svg") repeat-x left bottom;
-}
-
-.exhibition-logo {
-  flex-shrink: 0;
-  color: var(--label-off);
-  font-family: var(--font-orbitron), sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 20.4px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.exhibition-navigation {
-  display: flex;
-  align-items: center;
-  gap: 54px;
-}
-
-.exhibition-navigation button,
-.exhibition-navigation a,
-.exhibition-guestbook {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  line-height: 24px;
-  white-space: nowrap;
-}
-
-.exhibition-navigation button,
-.exhibition-navigation a {
-  font-size: 16px;
-  text-decoration: none;
-}
-
-.exhibition-navigation a[aria-current="page"] { color: var(--label-off); }
-.exhibition-navigation a:hover { color: var(--label-off); }
-.exhibition-navigation a:focus-visible { outline: 2px solid var(--label-off); outline-offset: 6px; }
-.exhibition-header-inner { gap: 40px; }
-.exhibition-header-inner .exhibition-navigation { gap: 40px; }
-
-.exhibition-navigation button:disabled,
-.exhibition-guestbook:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
-.exhibition-guestbook {
-  margin-left: auto;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 22.1px;
-}
-
 .exhibition-hero {
   position: relative;
   flex: 1;
@@ -199,29 +127,11 @@
 }
 
 @media (max-width: 1100px) {
-  .exhibition-header { gap: 32px; padding: 0 40px; }
-  .exhibition-navigation { gap: 28px; }
   .exhibition-hero { padding: 0 40px; }
   .exhibition-dates { left: 40px; }
 }
 
-@media (max-width: 1000px) {
-  .exhibition-header-inner { flex-wrap: wrap; gap: 24px 16px; padding: 28px 40px 20px; }
-  .exhibition-header-inner .exhibition-navigation { order: 3; justify-content: space-between; width: 100%; gap: 16px; }
-}
-
 @media (max-width: 700px) {
-  .exhibition-header {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 24px 16px;
-    padding: 28px 24px 20px;
-  }
-  .exhibition-header-inner .exhibition-navigation { gap: 16px; }
-  .exhibition-navigation { order: 3; justify-content: space-between; width: 100%; gap: 16px; }
-  .exhibition-navigation button, .exhibition-navigation a { font-size: 14px; }
-  .exhibition-logo { font-size: 21px; }
-  .exhibition-guestbook { font-size: 11px; }
   .exhibition-hero { padding: 0 24px; }
   .exhibition-title { padding-top: 64px; }
   .exhibition-title p { font-size: 14px; }

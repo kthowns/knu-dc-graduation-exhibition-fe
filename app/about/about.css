@@ -14,7 +14,7 @@
 .about-page .exhibition-copyright { margin-top: 6px; }
 .about-data-status { margin-top: 40px !important; color: #726e67; font-size: 16px; line-height: 24px; }
 
-.about-page > .exhibition-header { position: absolute; inset: 0 0 auto; z-index: 2; }
+.about-page > .exhibition-header { position: absolute; inset: 0 0 auto; z-index: 30; }
 .about-section { position: relative; display: flex; align-items: center; height: 100svh; min-height: 0; padding-block: 16px; box-sizing: border-box; overflow: clip; }
 .about-introduction { padding-top: 116px; }
 .about-section > .about-container { min-width: 0; flex-shrink: 0; transform: scale(var(--section-scale, 1)); transform-origin: center; }
