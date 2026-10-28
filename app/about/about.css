@@ -66,7 +66,7 @@
 .about-team h3 { font-size: 24px; font-weight: 700; line-height: 40.8px; letter-spacing: -0.192px; }
 .about-team ul { display: grid; grid-template-columns: repeat(5, minmax(0, 108px)); gap: 8px 0; list-style: none; margin: 4px 0 0; padding: 12px 0 0; background: url("/images/about/divider.svg") repeat-x left top; font-size: 16px; line-height: 24px; }
 
-.about-section-navigation { position: absolute; right: 32px; top: calc(50% - 62px); width: 12px; height: 124px; }
+.about-section-navigation { position: fixed; z-index: 10; right: 32px; top: calc(50% - 62px); width: 12px; height: 124px; }
 .about-section-navigation > img { display: block; }
 .about-section-navigation a { position: absolute; left: -8px; width: 28px; height: 24px; }
 .about-section-navigation a span { position: absolute; right: 34px; top: 2px; width: max-content; padding: 2px 7px; border-radius: 3px; background: #f3f4f6; color: #726e67; font-size: 12px; opacity: 0; pointer-events: none; }
