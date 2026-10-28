@@ -90,6 +90,7 @@ html:has(.about-page) { scroll-behavior: smooth; }
 }
 
 @media (max-width: 900px) {
+  .about-introduction { padding-top: 144px; }
   .about-container { width: calc(100% - 80px); }
   .about-introduction-grid, .about-schedule-grid, .about-directions-grid { grid-template-columns: 1fr; gap: 32px; }
   .about-introduction-copy, .about-schedule-copy, .about-directions-copy { padding-top: 0; }
@@ -107,17 +108,27 @@ html:has(.about-page) { scroll-behavior: smooth; }
 @media (max-width: 600px) {
   .about-container { width: calc(100% - 64px); }
   .about-schedule { padding-block: 16px; }
-  .about-introduction { padding-top: 96px; }
+  .about-introduction-image { width: min(100%, calc(28svh * 715 / 446)); justify-self: center; }
+  .about-introduction-copy {
+    max-width: 100%;
+    font-size: clamp(12px, min(4vw, 2svh), 16px);
+    overflow-wrap: anywhere;
+  }
   .about-section h2 { font-size: 28px; line-height: 42px; }
-  .about-introduction-copy h1 { font-size: 38px; line-height: 1; }
-  .about-introduction-copy h2 { margin-top: 28px; font-size: 22px; line-height: 34px; }
-  .about-introduction-copy h2 + p { margin-top: 16px; }
+  .about-introduction-copy h1 { font-size: 2.375em; line-height: 1; }
+  .about-introduction-copy h2 { margin-top: 1.25em; font-size: 1.375em; line-height: 1.5; }
+  .about-introduction-copy p { font-size: 1em; line-height: 1.5; }
+  .about-introduction-copy h2 + p { margin-top: 1em; }
+  .about-introduction-copy p + p { margin-top: 1.5em; }
   .about-schedule-details { font-size: 12px; }
   .about-schedule-details > div { gap: 12px; }
   .about-opening-hours div { gap: 28px; }
-  .about-faculty-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-professor { min-height: 0; }
-  .about-professor-contact p { font-size: 16px; }
+  .about-faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin-top: 24px; }
+  .about-professor { min-width: 0; min-height: 0; border-top-width: 2px; }
+  .about-professor h3 { font-size: 16px; line-height: 24px; word-break: keep-all; }
+  .about-professor-field { font-size: 12px; line-height: 18px; }
+  .about-professor-contact p { font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+  .about-professor-contact a, .about-professor-external { font-size: 10px; line-height: 16px; overflow-wrap: anywhere; }
   .about-team ul { column-gap: 12px; row-gap: 8px; grid-template-columns: repeat(3, 1fr); font-size: 14px; }
   .about-section-navigation { right: 9px; }
 }
