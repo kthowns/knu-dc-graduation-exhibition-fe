@@ -1,7 +1,8 @@
 name: dc-exhibition-fe-local
 
 services:
-  frontend:
+  dc-exhibition-fe:
+    container_name: dc-exhibition-fe
     image: dc-exhibition-fe:local
     build:
       context: .
