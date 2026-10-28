@@ -30,7 +30,7 @@ export function ExhibitionFooter() {
   return (
     <footer className="exhibition-footer">
       <div className="exhibition-socials" aria-label="전시회 채널">
-        <Image src="/images/shared/footer-kjdc.png" width={46} height={45} alt="KJDC" />
+        <Image src="/images/shared/footer-kjdc.png" width={34} height={34} alt="KJDC" />
         <Image src="/images/shared/footer-youtube.svg" width={32} height={32.0095} alt="YouTube" />
         <Image src="/images/shared/footer-instagram.svg" width={32} height={32.0094} alt="Instagram" />
       </div>
