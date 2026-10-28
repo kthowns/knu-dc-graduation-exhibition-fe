@@ -4,7 +4,7 @@ import "./home.css";
 import ParticleDrift from "./particle-drift";
 
 export const metadata: Metadata = {
-  title: "c:\\> deploy | KJDC 19th Graduation Exhibition",
+  title: "KJDC 19th Graduation Exhibition",
   description: "제19회 국립공주대학교 디자인컨버전스학과 졸업전시회. 2026년 11월 12일 — 11월 18일.",
 };
 

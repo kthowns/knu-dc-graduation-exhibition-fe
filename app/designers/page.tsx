@@ -4,7 +4,7 @@ import DesignerDirectory from "./designer-directory";
 import "./designers.css";
 
 export const metadata: Metadata = {
-  title: "Designers | c:\\> deploy",
+  title: "Designers",
   description: "제19회 공주대학교 디자인컨버전스학과 졸업전시회 디자이너를 만나보세요.",
 };
 

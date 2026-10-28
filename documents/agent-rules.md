@@ -62,7 +62,13 @@
 - 브랜치 형식: `<type>/<short-kebab-case-description>`. 브랜치 설명은 영문 소문자와 하이픈을 사용한다.
 - 예: `feat/designer-profile`, `fix/designer-navigation`, `chore/self-hosted-cicd`, `docs/agent-rules`.
 - 현재 작업 브랜치를 확인하고 사용자의 브랜치 생성·전환 요청을 따른다. 관련 없는 작업 브랜치를 임의로 합치지 않는다.
+- 새 PR을 만들 때는 해당 작업용 브랜치를 새로 생성한다. 이전 PR에 사용한 브랜치를 새 PR에 재사용하지 않는다.
 - 커밋 전 변경 목록과 스테이징 내용을 검토한다. 푸시 후 대상 브랜치와 작업 폴더 상태를 확인한다.
+
+## 페이지 제목
+
+- 페이지 metadata의 `title`은 사용자가 정리한 간결한 형식을 따른다. `| c:\\> deploy` 같은 브랜드 접미사를 임의로 추가하지 않는다.
+- 현재 기준: 홈은 `KJDC 19th Graduation Exhibition`, 전시 소개는 `About`, 디자이너 목록은 `Designers`.
 
 ## 현재 배포 결정
 
