@@ -17,6 +17,7 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       <SectionScroll />
+      <SectionNavigation />
       <a className="exhibition-skipLink" href="#introduction">본문으로 이동</a>
       <ExhibitionHeader active="about" />
       <main>
@@ -32,7 +33,6 @@ export default function AboutPage() {
               <p>축적한 경험과 결과물을 세상에 배포하는 순간 최초의 빌드로서 각자의 방향으로 나아가는 되돌릴 수 없는 새로운 시작이다.</p>
             </div>
           </div>
-          <SectionNavigation current="introduction" />
         </section>
 
         <section className="about-section about-schedule" id="schedule" aria-labelledby="schedule-title">
@@ -64,7 +64,6 @@ export default function AboutPage() {
               <Image src="/images/about/poster.png" width={522} height={739} sizes="(max-width: 900px) 85vw, 522px" alt="제19회 디자인컨버전스학과 졸업전시회 c:\> deploy 포스터. 2026년 11월 12일부터 18일까지, 천안캠퍼스 10공학관 1층 다목적홀." />
             </a>
           </div>
-          <SectionNavigation current="schedule" />
         </section>
 
         <section className="about-section about-directions" id="directions" aria-labelledby="directions-title">
@@ -79,7 +78,6 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-          <SectionNavigation current="directions" />
         </section>
 
         <section className="about-section about-faculty" id="faculty" aria-labelledby="faculty-title">
@@ -89,7 +87,6 @@ export default function AboutPage() {
               <FacultyContent />
             </Suspense>
           </div>
-          <SectionNavigation current="faculty" />
         </section>
 
         <section className="about-section about-committee" id="committee" aria-labelledby="committee-title">
@@ -99,7 +96,6 @@ export default function AboutPage() {
               <CommitteeContent />
             </Suspense>
           </div>
-          <SectionNavigation current="committee" />
         </section>
       </main>
       <ExhibitionFooter />
