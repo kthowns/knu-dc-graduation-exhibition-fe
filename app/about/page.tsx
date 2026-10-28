@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
 import SectionNavigation from "./section-navigation";
+import SectionScroll from "./section-scroll";
 import CampusMap from "./campus-map";
 import "./about.css";
 
@@ -37,6 +38,7 @@ const teams = [
 export default function AboutPage() {
   return (
     <div className="about-page">
+      <SectionScroll />
       <a className="exhibition-skipLink" href="#introduction">본문으로 이동</a>
       <ExhibitionHeader active="about" />
       <main>
