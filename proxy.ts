@@ -4,16 +4,15 @@ import { getMaintenanceSettings, isPageOpen } from "./lib/maintenance";
 export function proxy(request: NextRequest) {
   const settings = getMaintenanceSettings();
   const requestedPageIsOpen = isPageOpen(request.nextUrl.pathname, settings);
-  if (requestedPageIsOpen) {
+  if (requestedPageIsOpen || request.nextUrl.pathname === "/maintenance") {
     return NextResponse.next();
   }
 
-  // 막힌 페이지에서 왔음을 알려 스플래시가 홈으로 자동 이동하지 않게 한다.
+  // 주소창은 요청한 경로를 유지하고, 화면만 준비 중 안내로 대체한다.
   const destination = request.nextUrl.clone();
-  destination.pathname = "/";
+  destination.pathname = "/maintenance";
   destination.search = "";
-  destination.searchParams.set("preparing", "1");
-  return NextResponse.redirect(destination);
+  return NextResponse.rewrite(destination);
 }
 
 export const config = {

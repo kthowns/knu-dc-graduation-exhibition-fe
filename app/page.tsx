@@ -3,13 +3,10 @@ import { connection } from "next/server";
 import Intro from "./components/intro";
 import { getMaintenanceSettings, isPageOpen } from "../lib/maintenance";
 
-async function ConfiguredIntro({ searchParams }: PageProps<"/">) {
+async function ConfiguredIntro() {
   await connection();
-  const query = await searchParams;
   const settings = getMaintenanceSettings();
-  const cameFromBlockedPage = query.preparing === "1";
-  const showMaintenanceMessage = settings.enabled && cameFromBlockedPage;
-  const canNavigateToHome = isPageOpen("/home", settings) && !showMaintenanceMessage;
+  const canNavigateToHome = isPageOpen("/home", settings);
   const pages = [
     { href: "/home", label: "홈" },
     { href: "/about", label: "전시 소개" },
@@ -24,10 +21,10 @@ async function ConfiguredIntro({ searchParams }: PageProps<"/">) {
   );
 }
 
-export default function Page(props: PageProps<"/">) {
+export default function Page() {
   return (
     <Suspense fallback={<main className="intro-shell" aria-label="불러오는 중" />}>
-      <ConfiguredIntro {...props} />
+      <ConfiguredIntro />
     </Suspense>
   );
 }
