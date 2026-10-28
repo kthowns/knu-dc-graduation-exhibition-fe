@@ -143,3 +143,26 @@ body {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+.intro-maintenance {
+  text-align: center;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  animation: maintenance-appear 400ms ease-out both;
+}
+
+.intro-maintenance p { margin: 0; }
+
+.intro-maintenance nav { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.intro-maintenance a { color: var(--label-off); text-decoration: underline; text-underline-offset: 4px; }
+.intro-maintenance a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@keyframes maintenance-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-maintenance { animation: none; }
+}

@@ -6,7 +6,7 @@ import CampusMap from "./campus-map";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "About | c:\\> deploy",
+  title: "About",
   description: "제19회 공주대학교 디자인컨버전스학과 졸업전시회 소개, 전시 일정과 오시는 길, 지도교수 및 졸업준비위원회 안내.",
 };
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
               <Image src="/images/shared/image-placeholder.png" fill sizes="(max-width: 900px) 90vw, 715px" alt="전시 소개 이미지 준비 중" preload />
             </div>
             <div className="about-introduction-copy">
-              <h1 id="about-title">{"c:\\>deploy"}</h1>
+              <h1 id="about-title">{"c:\\> deploy"}</h1>
               <h2>2026 공주대학교<br />디자인컨버전스학과 졸업전시회</h2>
               <p>졸업전시를 준비하며 쌓아 온 작업과 기록(ARCHIVE)을 전시라는 실제 공간에 배포(deploy)하는 과정을 의미한다.</p>
               <p>축적한 경험과 결과물을 세상에 배포하는 순간 최초의 빌드로서 각자의 방향으로 나아가는 되돌릴 수 없는 새로운 시작이다.</p>

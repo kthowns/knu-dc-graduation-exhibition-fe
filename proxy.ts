@@ -1,0 +1,21 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { getMaintenanceSettings, isPageOpen } from "./lib/maintenance";
+
+export function proxy(request: NextRequest) {
+  const settings = getMaintenanceSettings();
+  const requestedPageIsOpen = isPageOpen(request.nextUrl.pathname, settings);
+  if (requestedPageIsOpen || request.nextUrl.pathname === "/maintenance") {
+    return NextResponse.next();
+  }
+
+  // 주소창은 요청한 경로를 유지하고, 화면만 준비 중 안내로 대체한다.
+  const destination = request.nextUrl.clone();
+  destination.pathname = "/maintenance";
+  destination.search = "";
+  return NextResponse.rewrite(destination);
+}
+
+export const config = {
+  // 정적 리소스와 헬스 체크는 페이지 공개 여부와 관계없이 제공한다.
+  matcher: ["/((?!_next/|images/|fonts/|favicon.ico$|api/health$).*)"],
+};
