@@ -36,7 +36,7 @@ docker compose -f compose.local.yml down
 5. 패키지 읽기 권한이 있는 GHCR_USERNAME, GHCR_PAT secrets를 등록한다. 배포 스크립트가 서버에서 GHCR에 로그인한다.
 6. Nginx 도메인·TLS·프록시를 구성한다. 이 초안은 Nginx를 생성하거나 외부 HTTPS 응답을 검증하지 않는다. 스트리밍 응답을 위해 프록시 버퍼링 설정도 확인한다.
 
-Nginx 컨테이너를 `dc-exhibition-fe-net`에 연결하면 `frontend:3000`으로 접근할 수 있다. 백엔드는 아직 연결하지 않았으므로 API 주소를 임의로 확정하지 않는다.
+Nginx 컨테이너를 `dc-exhibition-fe-net`에 연결하면 `dc-exhibition-fe:3000`으로 접근할 수 있다. 백엔드는 아직 연결하지 않았으므로 API 주소를 임의로 확정하지 않는다.
 
 ## GitHub 설정
 
