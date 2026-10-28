@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import "./exhibition-header.css";
+
+const menuItems = [
+  { label: "About", href: "/about", key: "about" },
+  { label: "Designers", href: "/designers", key: "designers" },
+  { label: "Projects" },
+  { label: "Behind" },
+];
+
+export default function ExhibitionHeader({ active }: { active?: "about" | "designers" }) {
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    }
+    const desktop = window.matchMedia("(min-width: 1001px)");
+    function onResize() { if (desktop.matches) setOpen(false); }
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
+
+  return (
+    <header ref={header} className="exhibition-header" data-menu-open={open}>
+      <Link className="exhibition-logo" href="/home" aria-label="졸업전시회 홈" onClick={() => setOpen(false)}>
+        {"c:\\> deploy"}
+      </Link>
+      <button ref={toggle} className="exhibition-menu-toggle" type="button" aria-expanded={open} aria-controls="exhibition-menu" aria-label={open ? "메뉴 닫기" : "메뉴 열기"} onClick={() => setOpen(!open)}>
+        <span>{open ? "Close" : "Menu"}</span>
+        <span className="exhibition-menu-symbol" aria-hidden="true"><i /><i /></span>
+      </button>
+      <div id="exhibition-menu" className="exhibition-menu-panel">
+        <p className="exhibition-menu-caption">EXPLORE THE EXHIBITION</p>
+        <nav className="exhibition-navigation" aria-label="주 메뉴">
+          {menuItems.map((item, index) => {
+            const content = <><span className="exhibition-menu-index" aria-hidden="true">0{index + 1}</span><span>{item.label}</span></>;
+            return item.href ? (
+              <Link key={item.label} href={item.href} aria-current={active === item.key ? "page" : undefined} onClick={() => setOpen(false)}>
+                {content}<span className="exhibition-menu-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ) : (
+              <button key={item.label} type="button" disabled title="준비 중">
+                {content}<span className="exhibition-menu-soon">준비 중</span>
+              </button>
+            );
+          })}
+        </nav>
+        <button className="exhibition-guestbook" type="button" disabled title="준비 중">
+          <span>Guest Book</span><span className="exhibition-menu-soon">준비 중</span>
+        </button>
+        <p className="exhibition-menu-footer">KJDC 19TH<br />GRADUATION EXHIBITION / 2026</p>
+      </div>
+    </header>
+  );
+}
