@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type AnimationEvent, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
 const messages = [
@@ -18,23 +18,56 @@ export default function Intro({ canNavigateToHome, openPages }: {
 }) {
   const router = useRouter();
   const [showMaintenanceMessage, setShowMaintenanceMessage] = useState(false);
-  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessage = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (canNavigateToHome) router.prefetch("/home");
+
+    const element = lastMessage.current;
+    if (!element) return;
+    let disposed = false;
+    let navigationTimer: ReturnType<typeof setTimeout> | undefined;
+    const animation = element.getAnimations().find(
+      (item) => item instanceof CSSAnimation && item.animationName === "terminal-type",
+    );
+
+    function completeIntro() {
+      if (disposed || navigationTimer !== undefined) return;
+
+      // CSS 재생은 유지하고, 늦게 연결됐을 때는 종료 후 이미 지난 시간도 반영한다.
+      let elapsedAfterAnimation = 0;
+      if (animation) {
+        const timelineTime = animation.timeline?.currentTime;
+        const startTime = animation.startTime;
+        const endTime = animation.effect?.getComputedTiming().endTime;
+        if (typeof timelineTime === "number" && typeof startTime === "number" && typeof endTime === "number") {
+          elapsedAfterAnimation = Math.max(0, (timelineTime - startTime) * animation.playbackRate - endTime);
+        }
+      }
+
+      const remainingDelay = Math.max(0, 1000 - elapsedAfterAnimation);
+      navigationTimer = setTimeout(() => {
+        if (disposed) return;
+        if (canNavigateToHome) router.replace("/home");
+        else setShowMaintenanceMessage(true);
+      }, remainingDelay);
+    }
+
+    if (animation) {
+      // finished는 이벤트 연결 전에 끝난 애니메이션도 완료 상태로 확인할 수 있다.
+      animation.finished.then(completeIntro).catch(() => {
+        // 화면 이탈로 애니메이션이 취소된 경우 이동하지 않는다.
+      });
+    } else {
+      // 애니메이션이 비활성화된 환경에서도 다음 화면으로 진행한다.
+      completeIntro();
+    }
+
     return () => {
-      if (navigationTimer.current !== null) clearTimeout(navigationTimer.current);
+      disposed = true;
+      clearTimeout(navigationTimer);
     };
   }, [router, canNavigateToHome]);
-
-  function finishIntro(event: AnimationEvent<HTMLParagraphElement>) {
-    if (event.target !== event.currentTarget || event.animationName !== "terminal-type") return;
-    if (navigationTimer.current !== null) return;
-    navigationTimer.current = setTimeout(() => {
-      if (canNavigateToHome) router.replace("/home");
-      else setShowMaintenanceMessage(true);
-    }, 1000);
-  }
   return (
     <main className="intro-shell">
       <div className="intro-scene">
@@ -55,7 +88,7 @@ export default function Intro({ canNavigateToHome, openPages }: {
                 "--typing-steps": text.length + (result?.length ?? 0),
               } as CSSProperties}
             >
-              <p className="terminal-message" onAnimationEnd={index === messages.length - 1 ? finishIntro : undefined}>
+              <p className="terminal-message" ref={index === messages.length - 1 ? lastMessage : undefined}>
                 {text}<span className="terminal-result">{result}</span>
                 {index === messages.length - 1 && <span className="terminal-cursor" aria-hidden="true" />}
               </p>
