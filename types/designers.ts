@@ -8,3 +8,12 @@ export interface Designer {
   image: string;
   hoverImage?: string;
 }
+
+export type BoothPhoto = { projectId: string; title: string; url: string };
+
+export type DesignerProfile = Designer & {
+  description: string;
+  contacts: { id: string; label: string; href?: string }[];
+  projects: { id: string; title: string; thumbnail?: string }[];
+  boothPhotos: BoothPhoto[];
+};
