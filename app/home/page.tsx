@@ -1,7 +1,8 @@
-import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
+import ExhibitionHeader from "@/components/layout/exhibition-header";
+import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
 import type { Metadata } from "next";
 import "./home.css";
-import ParticleDrift from "./particle-drift";
+import ParticleDrift from "./_components/particle-drift";
 
 export const metadata: Metadata = {
   title: "KJDC 19th Graduation Exhibition",

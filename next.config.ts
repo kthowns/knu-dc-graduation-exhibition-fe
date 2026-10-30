@@ -2,6 +2,17 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "kjdc2026.com",
+        port: "",
+        pathname: "/api/images/**",
+        search: "",
+      },
+    ],
+  },
   /* config options here */
   experimental: {
     agentFeedback: true,

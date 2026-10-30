@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ExhibitionFooter, ExhibitionHeader } from "../../components/exhibition-shell";
-import { designers } from "../designers";
-import { introduction, projects, sampleContact } from "./profile-data";
+import ExhibitionHeader from "@/components/layout/exhibition-header";
+import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
+import { designers } from "@/app/designers/_data/sample-designers";
+import { introduction, projects, sampleContact } from "./_data/profile-data";
 import "./profile.css";
 
 type Props = { params: Promise<{ designerId: string }> };

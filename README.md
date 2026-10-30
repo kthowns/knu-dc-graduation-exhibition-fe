@@ -5,6 +5,34 @@
 - 실행 환경: Node.js 24 · npm
 - 배포 환경: 자체 서버 · Docker Compose · GHCR · GitHub Actions
 
+## 코드 구조
+
+```text
+app/                         # URL · 페이지 구성 · 페이지 스타일
+  _components/               # 스플래시 전용 UI
+  about/_components/         # About 전용 UI
+  home/_components/          # 홈 전용 UI
+  designers/
+    _components/             # 디자이너 목록 UI · 서버 데이터 연결
+    _lib/                    # 목록 페이지 요청 · 무한 스크롤
+    _data/                   # 상세 화면에서 사용하는 임시 명단
+    [designerId]/_data/      # 상세 화면 샘플 콘텐츠
+  api/                       # Next.js Route Handlers
+components/layout/           # 공통 헤더 · 푸터 · 해당 스타일
+data/http/                   # 공통 HTTP 요청 · 오류 처리
+data/datasources/            # 도메인별 API 요청 · DTO
+data/repositories/           # 화면용 데이터 변환 · 조회 조합
+types/                       # 공유 타입
+public/                      # 이미지 · 폰트
+```
+
+- 페이지 전용 UI: 해당 라우트의 `_components/`에 배치
+- 공통 UI: 루트 `components/`에 배치
+- 데이터 흐름: 페이지 → Repository → Datasource → HTTP
+- Datasource: API 요청과 DTO · Repository: 화면용 모델 변환과 조회 조합
+- 현재 연동 도메인: 교수 · 위원회 · 디자이너
+- 실제 API 데이터와 상세 화면의 샘플 데이터 분리
+
 ## 주요 경로
 
 | 경로 | 화면 |

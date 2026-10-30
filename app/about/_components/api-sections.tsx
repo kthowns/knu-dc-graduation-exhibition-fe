@@ -1,13 +1,14 @@
 import { connection } from "next/server";
-import { getProfessors, getCommitteeTeams, type Professor, type CommitteeTeam } from "../../lib/about-api";
+import { getProfessors } from "@/data/repositories/professors";
+import { getCommitteeTeams } from "@/data/repositories/committees";
+import type { Professor, CommitteeTeam } from "@/types/about";
 
 export function SectionStatus({ children }: { children: React.ReactNode }) {
   return <p className="about-data-status" role="status">{children}</p>;
 }
 
 function ProfessorCard({ professor }: { professor: Professor }) {
-  const isExternal = professor.labAddress.trim() === "없음";
-  const majors = [professor.primaryMajor, professor.secondaryMajor].filter(Boolean).join(", ");
+  const { isExternal, majors } = professor;
 
   return (
     <article className="about-professor">
@@ -45,10 +46,9 @@ export async function FacultyContent() {
   }
   if (professors.length === 0) return <SectionStatus>등록된 지도교수가 없습니다.</SectionStatus>;
 
-  const sortedProfessors = [...professors].sort((first, second) => first.priority - second.priority);
   return (
     <div className="about-faculty-grid">
-      {sortedProfessors.map((professor) => <ProfessorCard key={professor.id} professor={professor} />)}
+      {professors.map((professor) => <ProfessorCard key={professor.id} professor={professor} />)}
     </div>
   );
 }
