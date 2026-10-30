@@ -15,9 +15,10 @@ app/                         # URL · 페이지 구성 · 페이지 스타일
   designers/
     _components/             # 디자이너 목록 UI · 서버 데이터 연결
     _lib/                    # 목록 페이지 요청 · 무한 스크롤
-    _data/                   # 상세 화면에서 사용하는 임시 명단
-    [designerId]/_data/      # 상세 화면 샘플 콘텐츠
-  api/                       # Next.js Route Handlers
+    [designerId]/_components/ # 부스 사진 슬라이드 · 이미지 · 오류 안내
+  projects/[projectId]/      # 프로젝트 상세 준비 중 화면
+  designers-data/            # 디자이너 목록 후속 조회 Route Handler
+  api/health/                # 컨테이너 헬스 체크
 components/layout/           # 공통 헤더 · 푸터 · 해당 스타일
 data/http/                   # 공통 HTTP 요청 · 오류 처리
 data/datasources/            # 도메인별 API 요청 · DTO
@@ -31,7 +32,7 @@ public/                      # 이미지 · 폰트
 - 데이터 흐름: 페이지 → Repository → Datasource → HTTP
 - Datasource: API 요청과 DTO · Repository: 화면용 모델 변환과 조회 조합
 - 현재 연동 도메인: 교수 · 위원회 · 디자이너
-- 실제 API 데이터와 상세 화면의 샘플 데이터 분리
+- 디자이너 목록·상세는 실제 API 데이터 사용
 
 ## 주요 경로
 
@@ -42,6 +43,7 @@ public/                      # 이미지 · 폰트
 | `/about` | 전시 소개 |
 | `/designers` | 디자이너 목록 |
 | `/designers/[designerId]` | 디자이너 상세 |
+| `/projects/[projectId]` | 프로젝트 상세 준비 중 화면 |
 | `/api/health` | 컨테이너 헬스 체크 |
 
 ## 개발 서버 실행
