@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
+import ExhibitionHeader from "@/components/layout/exhibition-header";
+import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
 import "./maintenance.css";
 
 export default function MaintenancePage() {

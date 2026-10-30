@@ -166,3 +166,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .intro-maintenance { animation: none; }
 }
+
+.exhibition-skipLink {
+  position: fixed;
+  top: 8px;
+  left: 16px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: #111318;
+  color: white;
+  transform: translateY(-160%);
+}
+
+.exhibition-skipLink:focus-visible {
+  transform: none;
+}

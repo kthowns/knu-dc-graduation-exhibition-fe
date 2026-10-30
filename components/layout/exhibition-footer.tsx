@@ -1,6 +1,6 @@
 import Image from "next/image";
-export { default as ExhibitionHeader } from "./exhibition-header";
-import "../home/home.css";
+
+import "./exhibition-footer.css";
 
 export function ExhibitionFooter() {
   return (

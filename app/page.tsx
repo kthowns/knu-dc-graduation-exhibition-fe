@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Intro from "./components/intro";
-import { getMaintenanceSettings, isPageOpen } from "../lib/maintenance";
+import Intro from "./_components/intro";
+import { getMaintenanceSettings, isPageOpen } from "@/lib/maintenance";
 
 async function ConfiguredIntro() {
   await connection();

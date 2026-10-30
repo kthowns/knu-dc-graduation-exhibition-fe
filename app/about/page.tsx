@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Suspense } from "react";
-import { FacultyContent, CommitteeContent, SectionStatus } from "./api-sections";
+import { FacultyContent, CommitteeContent, SectionStatus } from "./_components/api-sections";
 import type { Metadata } from "next";
-import { ExhibitionHeader, ExhibitionFooter } from "../components/exhibition-shell";
-import SectionNavigation from "./section-navigation";
-import SectionScroll from "./section-scroll";
-import CampusMap from "./campus-map";
+import ExhibitionHeader from "@/components/layout/exhibition-header";
+import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
+import SectionNavigation from "./_components/section-navigation";
+import SectionScroll from "./_components/section-scroll";
+import CampusMap from "./_components/campus-map";
 import "./about.css";
 
 export const metadata: Metadata = {
