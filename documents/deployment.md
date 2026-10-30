@@ -71,7 +71,7 @@ GHCR 게시에는 기본 `GITHUB_TOKEN`과 워크플로의 `packages: write` 권
 
 - 기존 `API_BASE_URL`을 사용해 `/api/v1/designers`를 20명씩 조회한다. 첫 페이지는 Next.js 서버에서 렌더링하고 이후에는 무한 스크롤로 추가한다.
 - 검색·전공 필터·이름순 정렬은 API의 `keyword`, `majorType`, `sort`를 사용한다. 조건 변경 시 첫 페이지부터 다시 조회한다.
-- 브라우저의 후속 조회는 `/api/designers`를 거치며 백엔드 주소는 서버 환경변수에서 읽는다. 추가 조회 실패 시 기존 목록을 유지하고 재시도할 수 있다.
+- 브라우저의 후속 조회는 `/designers-data`를 거치며 백엔드 주소는 서버 환경변수에서 읽는다. 백엔드 API의 `/api/` 경로와 충돌하지 않으며, 추가 조회 실패 시 기존 목록을 유지하고 재시도할 수 있다.
 - 목록의 `BLACK` 아이콘을 기본으로, `HOVERED`를 hover·키보드 focus 시 사용한다. 누락·로딩 실패 시 기본 이미지 또는 placeholder로 대체한다.
 - 이미지의 절대 URL은 그대로 사용하고, `/api/images/...` 같은 상대 경로는 `API_BASE_URL`을 기준으로 절대 URL로 해석하여 `next/image`에 전달한다. 별도 이미지 전달 Route Handler는 사용하지 않는다.
 - 허용 주소는 `next.config.ts`의 `images.remotePatterns`에서 관리한다. 현재 `https://kjdc2026.com/api/images/**`를 허용한다. S3·R2 등으로 이전하면 새 이미지 도메인·경로를 추가하고 재빌드한다.

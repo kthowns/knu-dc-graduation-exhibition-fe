@@ -18,7 +18,7 @@ export function useDesignerPages(query: string, initialPage?: PageResponse<Desig
     setLoading(true);
     setError(false);
     try {
-      const response = await fetch(`/api/designers?${query}&page=${page}`, {
+      const response = await fetch(`/designers-data?${query}&page=${page}`, {
         signal: controller.signal,
         cache: "no-store",
       });
