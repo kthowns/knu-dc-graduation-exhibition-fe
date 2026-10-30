@@ -3,7 +3,7 @@ import { getMaintenanceSettings, isPageOpen } from "./lib/maintenance";
 
 export function proxy(request: NextRequest) {
   const settings = getMaintenanceSettings();
-  if (request.nextUrl.pathname === "/api/designers") {
+  if (request.nextUrl.pathname === "/designers-data") {
     if (!isPageOpen("/designers", settings)) {
       return NextResponse.json({ message: "Page unavailable" }, { status: 503 });
     }
