@@ -197,20 +197,24 @@ async function ProfileContent({ params }: Props) {
             <p>등록된 프로젝트가 없습니다.</p>
           )}
         </section>
-        {designer.boothPhotos.length > 0 && (
-          <section
-            className="designer-profile-section designer-profile-booth"
-            aria-labelledby="profile-booth"
-          >
-            <h2 id="profile-booth">Booth Photo</h2>
+        <section
+          className="designer-profile-section designer-profile-booth"
+          aria-labelledby="profile-booth"
+        >
+          <h2 id="profile-booth">Booth Photo</h2>
+          {designer.boothPhotos.length > 0 ? (
             <BoothCarousel
               key={designer.boothPhotos
                 .map((photo) => photo.projectId)
                 .join(",")}
               photos={designer.boothPhotos}
             />
-          </section>
-        )}
+          ) : (
+            <div className="grid aspect-[1240/675] w-full place-items-center bg-[#e8eaed] text-sm text-[#726e67]" role="img" aria-label="부스 사진 준비 중">
+              Coming Soon
+            </div>
+          )}
+        </section>
       </div>
     </>
   );
