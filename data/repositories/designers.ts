@@ -63,8 +63,13 @@ export async function getDesignerPage(
   return { ...result, content: designers };
 }
 
-function mapContact(contact: DesignerDetailDto["contacts"][number]) {
-  const label = contact.content.trim();
+function mapContact(
+  contact: DesignerDetailDto["contacts"][number],
+): DesignerProfile["contacts"][number] {
+  const content = contact.content.trim();
+  const label = contact.type === "PHONE"
+    ? content.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3")
+    : content;
   let href = contact.url?.trim() || undefined;
   if (!href) {
     if (contact.type === "EMAIL") href = `mailto:${label}`;
@@ -77,7 +82,7 @@ function mapContact(contact: DesignerDetailDto["contacts"][number]) {
     if (contact.type === "ETC" && /^https?:\/\//i.test(label)) href = label;
   }
   if (href && !/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = undefined;
-  return { id: contact.id, label, href };
+  return { id: contact.id, type: contact.type, label, href };
 }
 
 export const getDesignerDetail = cache(async (id: string): Promise<DesignerProfile | null> => {
