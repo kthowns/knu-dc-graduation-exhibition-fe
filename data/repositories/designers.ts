@@ -8,7 +8,7 @@ import {
   type DesignerDetailDto,
   type DesignerPageQuery,
 } from "@/data/datasources/designers";
-import type { Designer, ㄱ } from "@/types/designers";
+import type { Designer, DesignerProfile } from "@/types/designers";
 
 function resolveImageUrl(url: string | null | undefined) {
   const value = url?.trim();
