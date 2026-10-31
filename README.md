@@ -5,6 +5,15 @@
 - 실행 환경: Node.js 24 · npm
 - 배포 환경: 자체 서버 · Docker Compose · GHCR · GitHub Actions
 
+## 개발 방식
+
+- Trunk-Based Development(TBD): 짧은 수명의 작업 브랜치와 PR을 활용해 `main`에 자주 통합
+- 통합 기준 브랜치: `main` · 별도 `develop` 브랜치 없이 운영
+- 작업 흐름: 최신 `main`에서 작업 브랜치 생성 → 작은 변경 단위로 구현·검증 → PR → `main` 병합
+- 브랜치 이름: `<type>/<short-kebab-case-description>` · 예: `fix/designer-phone-format`
+- PR 검증: GitHub Actions에서 lint·빌드 실행 · 검증 결과 확인 후 병합
+- 배포: `main`에 병합하면 자체 서버 배포 워크플로 실행
+
 ## 코드 구조
 
 ```text
