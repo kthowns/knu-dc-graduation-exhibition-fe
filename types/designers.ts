@@ -13,7 +13,12 @@ export type BoothPhoto = { projectId: string; title: string; url: string };
 
 export type DesignerProfile = Designer & {
   description: string;
-  contacts: { id: string; label: string; href?: string }[];
+  contacts: {
+    id: string;
+    type: "EMAIL" | "PHONE" | "INSTAGRAM" | "ETC";
+    label: string;
+    href?: string;
+  }[];
   projects: { id: string; title: string; thumbnail?: string }[];
   boothPhotos: BoothPhoto[];
 };
