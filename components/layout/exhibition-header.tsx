@@ -7,11 +7,11 @@ import "./exhibition-header.css";
 const menuItems = [
   { label: "About", href: "/about", key: "about" },
   { label: "Designers", href: "/designers", key: "designers" },
-  { label: "Projects" },
+  { label: "Projects", href: "/projects", key: "projects" },
   { label: "Behind" },
 ];
 
-export default function ExhibitionHeader({ active }: { active?: "about" | "designers" }) {
+export default function ExhibitionHeader({ active }: { active?: "about" | "designers" | "projects" }) {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
