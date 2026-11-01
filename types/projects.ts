@@ -28,4 +28,5 @@ export type ProjectDetail = {
   designer: { id: string; name: string; englishName: string; image: string | null };
   hashtags: Hashtag[];
   files: ProjectFile[];
+  boothImageUrl: string | null;
 };
