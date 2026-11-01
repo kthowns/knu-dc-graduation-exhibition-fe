@@ -91,5 +91,6 @@ export const getProjectDetail = cache(async (id: string): Promise<ProjectDetail 
       return { id: tag.hashtagId, name: tag.hashtagName };
     }),
     files,
+    boothImageUrl: resolveMediaUrl(detail.boothImageUrl),
   };
 });

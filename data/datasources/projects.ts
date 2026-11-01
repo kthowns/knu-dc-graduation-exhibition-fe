@@ -24,6 +24,7 @@ export type ProjectDetailDto = {
   designer: DesignerDto;
   hashtags: { id: string; hashtagId: string; hashtagName: string }[];
   files: ProjectFile[];
+  boothImageUrl: string | null;
 };
 
 export function fetchProjectDetail(id: string) {

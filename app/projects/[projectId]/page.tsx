@@ -56,7 +56,7 @@ async function ProjectContent({ params }: Props) {
   if (!project) notFound();
 
   return <article className="grid min-h-[max(500px,calc(100svh-100px))] grid-cols-[minmax(0,1fr)_400px] gap-[100px] [@media(max-width:1200px)]:gap-10 [@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:grid-cols-1 [@media(max-width:1100px)]:gap-12 [@media(max-width:1100px)]:py-16 [@media(max-width:700px)]:py-12">
-    <ProjectMedia files={project.files} title={project.title} />
+    <ProjectMedia files={project.files} title={project.title} boothImageUrl={project.boothImageUrl} />
     <div className="min-w-0 self-start pt-[100px] pb-12 [@media(max-width:1100px)]:order-first [@media(max-width:1100px)]:p-0">
       <h1 className="m-0 text-2xl leading-[40px] font-bold tracking-[-0.192px] break-words text-black">{project.title}</h1>
       <Link href={`/designers/${project.designer.id}`} aria-label={`${project.designer.name} 디자이너 상세 보기`} className="mt-1 inline-flex max-w-full items-center gap-2 text-inherit no-underline hover:text-[var(--label-off)] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-4">
