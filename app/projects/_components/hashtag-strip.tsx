@@ -19,6 +19,7 @@ export default function HashtagStrip({ initialPage, initialError, selected, onSe
   const pending = useRef<AbortController | null>(null);
   const drag = useRef<{ id: number; x: number; scroll: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
+  const selectedTag = data?.content.find(tag => tag.id === selected);
 
   const updateDirections = useCallback(() => {
     const element = viewport.current;
@@ -80,7 +81,8 @@ export default function HashtagStrip({ initialPage, initialError, selected, onSe
     return () => observer.disconnect();
   }, [data, loading, error, load]);
 
-  return <div className="relative mb-4 min-w-0">
+  return <div className="mb-4 min-w-0">
+    <div className="relative">
     <div ref={viewport} role="group" aria-label="해시태그 필터" tabIndex={0}
       onScroll={updateDirections}
       className="flex min-h-10 w-full cursor-grab touch-pan-x items-center gap-6 overflow-x-auto overscroll-x-contain px-1 py-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-2"
@@ -127,6 +129,16 @@ export default function HashtagStrip({ initialPage, initialError, selected, onSe
       <button type="button" aria-label="다음 해시태그 보기" onClick={() => scroll(1)}
         className="pointer-events-auto grid size-8 cursor-pointer place-items-center rounded-full border border-[#d9dde3] bg-[var(--background)] text-[#62666d] shadow-sm transition-colors hover:border-[var(--label-off)] hover:text-[var(--label-off)] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-2 motion-reduce:transition-none">
         <span aria-hidden="true" className="text-xl leading-none">›</span>
+      </button>
+    </div>}
+    </div>
+    {selectedTag && <div className="mt-3 flex flex-wrap items-center gap-2" aria-live="polite">
+      <span className="text-xs text-[#62666d]">선택한 태그</span>
+      <button type="button" aria-label={`# ${selectedTag.name} 선택 해제`}
+        onClick={() => { onSelect(selectedTag.id); viewport.current?.focus({ preventScroll: true }); }}
+        className="inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-[#ff483c40] bg-[#ff483c0a] px-3 py-1 text-sm font-medium text-[var(--label-off)] hover:bg-[#ff483c1a] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-2">
+        <span className="min-w-0 text-left [overflow-wrap:anywhere]"># {selectedTag.name}</span>
+        <span aria-hidden="true" className="shrink-0 text-[18px] leading-6">×</span>
       </button>
     </div>}
   </div>;
