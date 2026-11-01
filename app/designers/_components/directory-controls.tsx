@@ -23,7 +23,7 @@ export default function DirectoryControls({ major, order, count, onMajorChange, 
         <legend className="sr-only">전공 필터</legend>
         {majors.map((option) => (
           <label className="designers-major-option group/major relative cursor-pointer" key={option.value}>
-            <input className="peer absolute size-px opacity-0" type="radio" name="designer-major" value={option.value} checked={major === option.value} onChange={() => onMajorChange(option.value)} />
+            <input className="peer absolute size-px opacity-0" type="radio" name="designer-major" autoComplete="off" value={option.value} checked={major === option.value} onChange={() => onMajorChange(option.value)} />
             <span className="grid min-h-8 min-w-[46px] place-items-center rounded-lg px-3 py-1 text-sm leading-6 font-medium text-[#62666d] transition-[background,color,box-shadow] duration-150 ease-[ease] group-hover/major:bg-[#ffffff70] group-hover/major:text-[#111318] peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#d9362c] peer-checked:shadow-[0_1px_3px_#11131814] peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--label-off)] peer-focus-visible:outline-offset-2 motion-reduce:transition-none">{option.label}</span>
           </label>
         ))}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import "./exhibition-header.css";
+import { resetCurrentDirectory } from "@/lib/use-directory-navigation-key";
 
 const menuItems = [
   { label: "About", href: "/about", key: "about" },
@@ -54,7 +55,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
           {menuItems.map((item, index) => {
             const content = <><span className="exhibition-menu-index" aria-hidden="true">0{index + 1}</span><span>{item.label}</span></>;
             return item.href ? (
-              <Link className="before:pointer-events-none before:absolute before:-left-4 before:font-mono before:font-bold before:text-[var(--label-off)] before:opacity-0 before:transition-opacity before:duration-150 before:content-['>'] aria-[current=page]:before:opacity-100 motion-reduce:before:transition-none" key={item.label} href={item.href} aria-current={active === item.key ? "page" : undefined} onClick={() => setOpen(false)}>
+              <Link className="before:pointer-events-none before:absolute before:-left-4 before:font-mono before:font-bold before:text-[var(--label-off)] before:opacity-0 before:transition-opacity before:duration-150 before:content-['>'] aria-[current=page]:before:opacity-100 motion-reduce:before:transition-none" key={item.label} href={item.href} aria-current={active === item.key ? "page" : undefined} onClick={() => setOpen(false)} onNavigate={() => resetCurrentDirectory(item.href)}>
                 {content}<span className="exhibition-menu-arrow" aria-hidden="true">↗</span>
               </Link>
             ) : (
