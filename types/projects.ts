@@ -11,3 +11,21 @@ export type Project = {
 };
 
 export type Hashtag = { id: string; name: string };
+
+export type ProjectFile = {
+  id: string;
+  fileType: "IMAGE" | "VIDEO";
+  priority: number;
+  url: string;
+  embedUrl: string | null;
+};
+
+export type ProjectDetail = {
+  id: string;
+  title: string;
+  type: ProjectType;
+  content: string;
+  designer: { id: string; name: string; englishName: string; image: string | null };
+  hashtags: Hashtag[];
+  files: ProjectFile[];
+};

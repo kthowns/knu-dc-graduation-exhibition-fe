@@ -9,11 +9,19 @@ import type { PageResponse } from "@/types/api";
 import type { Designer, Major } from "@/types/designers";
 import DirectoryControls from "./directory-controls";
 import DesignerIcon from "./designer-icon";
+import { useDirectoryNavigationKey } from "@/lib/use-directory-navigation-key";
 
-export default function DesignerDirectory({ initialPage, status = "ready" }: {
+type DirectoryProps = {
   initialPage?: PageResponse<Designer>;
   status?: "loading" | "error" | "ready";
-}) {
+};
+
+export default function DesignerDirectory(props: DirectoryProps) {
+  const navigationKey = useDirectoryNavigationKey("/designers");
+  return <DesignerDirectoryView key={navigationKey} {...props} />;
+}
+
+function DesignerDirectoryView({ initialPage, status = "ready" }: DirectoryProps) {
   const [query, setQuery] = useState("");
   const [major, setMajor] = useState<Major | "ALL">("ALL");
   const [order, setOrder] = useState<"asc" | "desc">("asc");

@@ -2,6 +2,8 @@ import "server-only";
 import { getApiData } from "@/data/http/client";
 import type { PageResponse } from "@/types/api";
 import type { Project, ProjectType, Hashtag } from "@/types/projects";
+import type { ProjectFile } from "@/types/projects";
+import type { DesignerDto } from "./designers";
 
 export type ProjectPageQuery = {
   page?: number;
@@ -13,6 +15,20 @@ export type ProjectPageQuery = {
 };
 
 type ProjectSummaryDto = Project & { boothImageUrl: string | null; createdAt: string };
+
+export type ProjectDetailDto = {
+  id: string;
+  title: string;
+  type: ProjectType;
+  content: string;
+  designer: DesignerDto;
+  hashtags: { id: string; hashtagId: string; hashtagName: string }[];
+  files: ProjectFile[];
+};
+
+export function fetchProjectDetail(id: string) {
+  return getApiData<ProjectDetailDto>(`/projects/${encodeURIComponent(id)}`);
+}
 
 export function fetchProjectPage({ page = 0, size = 20, type, keyword, hashtagId, sort = "title,asc" }: ProjectPageQuery = {}) {
   const query = new URLSearchParams({ page: String(page), size: String(size), sort });

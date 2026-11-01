@@ -25,7 +25,7 @@ app/                         # URL · 페이지 구성 · 페이지 스타일
     _components/             # 디자이너 목록 UI · 서버 데이터 연결
     _lib/                    # 목록 페이지 요청 · 무한 스크롤
     [designerId]/_components/ # 부스 사진 슬라이드 · 이미지 · 오류 안내
-  projects/                 # 프로젝트 목록 · 검색 · 필터 · 상세 준비 중 화면
+  projects/                 # 프로젝트 목록 · 검색 · 필터 · 상세 미디어 화면
   projects-data/            # 프로젝트 목록 후속 조회 Route Handler
   project-tags-data/        # 해시태그 후속 조회 Route Handler
   designers-data/            # 디자이너 목록 후속 조회 Route Handler
@@ -44,6 +44,7 @@ public/                      # 이미지 · 폰트
 - Datasource: API 요청과 DTO · Repository: 화면용 모델 변환과 조회 조합
 - 현재 연동 도메인: 교수 · 위원회 · 디자이너 · 프로젝트 · 해시태그
 - 디자이너 목록·상세는 실제 API 데이터 사용
+- Designers·Projects는 새로고침·메뉴 진입 시 검색·필터·정렬을 초기화하며 상세에서 뒤로 돌아오면 이전 탐색 상태를 유지
 - 프로젝트 목록은 20개씩 조회하며 검색·유형·태그·정렬 조건 변경 시 첫 페이지부터 조회
 - 프로젝트 해시태그는 API 응답 순서를 유지하고 한 줄 드래그·화살표 스크롤로 표시하며 오른쪽 끝에서 30개씩 추가 조회
 
@@ -57,7 +58,7 @@ public/                      # 이미지 · 폰트
 | `/designers` | 디자이너 목록 |
 | `/designers/[designerId]` | 디자이너 상세 |
 | `/projects` | 프로젝트 목록 · 제목 검색 · 유형/태그 필터 · 정렬 |
-| `/projects/[projectId]` | 프로젝트 상세 준비 중 화면 |
+| `/projects/[projectId]` | 프로젝트 상세 · 이미지/YouTube 영상 · 디자이너 정보 |
 | `/api/health` | 컨테이너 헬스 체크 |
 
 ## 개발 서버 실행

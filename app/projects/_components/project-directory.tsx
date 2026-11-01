@@ -8,6 +8,7 @@ import type { PageResponse } from "@/types/api";
 import type { Project, Hashtag } from "@/types/projects";
 import { useProjectPages } from "../_lib/use-project-pages";
 import HashtagStrip from "./hashtag-strip";
+import { useDirectoryNavigationKey } from "@/lib/use-directory-navigation-key";
 
 const types = [{ value: "ALL", label: "전체" }, { value: "VISUAL", label: "시각" }, { value: "INDUSTRIAL", label: "제품" }, { value: "DS", label: "디지털스페이스" }];
 const focus = "focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-4";
@@ -19,7 +20,12 @@ type DirectoryProps = {
   status?: "ready" | "loading" | "error";
 };
 
-export default function ProjectDirectory({ initialPage, initialTags, tagsError = false, status = "ready" }: DirectoryProps) {
+export default function ProjectDirectory(props: DirectoryProps) {
+  const navigationKey = useDirectoryNavigationKey("/projects");
+  return <ProjectDirectoryView key={navigationKey} {...props} />;
+}
+
+function ProjectDirectoryView({ initialPage, initialTags, tagsError = false, status = "ready" }: DirectoryProps) {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("ALL");
   const [order, setOrder] = useState("asc");
@@ -47,7 +53,7 @@ export default function ProjectDirectory({ initialPage, initialTags, tagsError =
         </div>
         <form role="search" className="flex h-11 w-[480px] shrink-0 items-center rounded-xl border-2 border-[var(--label-off)] px-4 py-[6px] focus-within:outline-2 focus-within:outline-[var(--label-off)] focus-within:outline-offset-4 [@media(max-width:1100px)]:w-[min(55%,480px)] [@media(max-width:700px)]:w-full" onSubmit={(event) => { event.preventDefault(); setKeyword(query.trim()); }}>
           <label className="sr-only" htmlFor="project-search">프로젝트 제목 검색</label>
-          <input id="project-search" type="search" maxLength={255} placeholder="검색어를 입력해주세요." value={query} onChange={(event) => setQuery(event.target.value)} className="w-full min-w-0 border-0 bg-transparent text-base leading-[26px] font-semibold outline-none placeholder:text-[#726e67]" />
+          <input id="project-search" type="search" autoComplete="off" maxLength={255} placeholder="검색어를 입력해주세요." value={query} onChange={(event) => setQuery(event.target.value)} className="w-full min-w-0 border-0 bg-transparent text-base leading-[26px] font-semibold outline-none placeholder:text-[#726e67]" />
           <button type="submit" aria-label="검색" className={`ml-3 grid shrink-0 cursor-pointer place-items-center border-0 bg-transparent p-0 [zoom:0.8] ${focus}`}><Image src="/images/designers/search.svg" width={28.1143} height={28.1143} alt="" /></button>
         </form>
       </div>
@@ -58,7 +64,7 @@ export default function ProjectDirectory({ initialPage, initialTags, tagsError =
           <legend className="sr-only">프로젝트 유형 필터</legend>
           {types.map((option) => (
             <label className="group/type relative cursor-pointer" key={option.value}>
-              <input className="peer absolute size-px opacity-0" type="radio" name="project-type" value={option.value} checked={type === option.value} onChange={() => setType(option.value)} />
+              <input className="peer absolute size-px opacity-0" type="radio" name="project-type" autoComplete="off" value={option.value} checked={type === option.value} onChange={() => setType(option.value)} />
               <span className="grid min-h-8 min-w-[46px] place-items-center rounded-lg px-3 py-1 text-sm leading-6 font-medium text-[#62666d] transition-[background,color,box-shadow] duration-150 ease-[ease] group-hover/type:bg-[#ffffff70] group-hover/type:text-[#111318] peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#d9362c] peer-checked:shadow-[0_1px_3px_#11131814] peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--label-off)] peer-focus-visible:outline-offset-2 motion-reduce:transition-none">{option.label}</span>
             </label>
           ))}
