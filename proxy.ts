@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getMaintenanceSettings, isPageOpen } from "./lib/maintenance";
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/welcome") return NextResponse.next();
   const settings = getMaintenanceSettings();
   const dataPage = request.nextUrl.pathname === "/designers-data" ? "/designers"
     : ["/projects-data", "/project-tags-data"].includes(request.nextUrl.pathname) ? "/projects" : null;
@@ -25,5 +26,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // 정적 리소스와 헬스 체크는 페이지 공개 여부와 관계없이 제공한다.
-  matcher: ["/((?!_next/|images/|fonts/|favicon.ico$|api/health$).*)"],
+  matcher: ["/((?!_next/|images/|videos/|fonts/|favicon.ico$|api/health$).*)"],
 };
