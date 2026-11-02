@@ -29,8 +29,8 @@ export default function SectionNavigation() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <nav className="about-section-navigation" aria-label="About 섹션 이동">
+  return <>
+    <nav className="about-section-navigation [@media(max-width:600px)]:hidden!" aria-label="About 섹션 이동">
       <Image src={`/images/about/section-${current}.svg`} width={12} height={124} alt="" aria-hidden="true" />
       {sections.map(({ id, label }, index) => (
         <a key={id} href={`#${id}`} aria-label={label} aria-current={id === current ? "location" : undefined} style={{ top: index * 28 - 6 }}>
@@ -38,5 +38,11 @@ export default function SectionNavigation() {
         </a>
       ))}
     </nav>
-  );
+    <nav aria-label="About 섹션 이동" className="fixed bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-30 hidden -translate-x-1/2 items-center rounded-full border border-black/10 bg-[#f3f4f6]/90 px-2 shadow-sm backdrop-blur-md [@media(max-width:600px)]:flex">
+      {sections.map(({ id, label }) => <a key={id} href={`#${id}`} aria-label={label} aria-current={id === current ? "location" : undefined}
+        className="group grid size-9 place-items-center rounded-full">
+        <span aria-hidden="true" className="h-[6px] w-[6px] rounded-full bg-black/20 transition-[width,background-color] group-aria-[current=location]:w-5 group-aria-[current=location]:bg-[#ff483c] motion-reduce:transition-none" />
+      </a>)}
+    </nav>
+  </>;
 }

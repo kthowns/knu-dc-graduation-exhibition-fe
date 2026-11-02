@@ -1,0 +1,25 @@
+@keyframes welcome-folder-idle {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes welcome-folder-active {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcome-terminal-type {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes welcome-terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+html:has(.welcome-page) { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.welcome-page) { scroll-behavior: auto; }
+}

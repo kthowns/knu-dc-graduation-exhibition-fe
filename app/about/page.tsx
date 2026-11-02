@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ImagePreview from "@/components/image-preview";
 import { Suspense } from "react";
 import { FacultyContent, CommitteeContent, SectionStatus } from "./_components/api-sections";
 import type { Metadata } from "next";
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="about-page">
+    <div className={`about-page ${mobileLayout}`}>
       <SectionScroll />
+      <ImagePreview selector=".about-introduction-image img, .about-poster img, .about-campus-map" />
       <SectionNavigation />
       <a className="exhibition-skipLink" href="#introduction">본문으로 이동</a>
       <ExhibitionHeader active="about" />
@@ -42,9 +44,16 @@ export default function AboutPage() {
               <h2 id="schedule-title">졸업전시회 일정</h2>
               <dl className="about-schedule-details">
                 <div>
-                  <dt>기간</dt>
+                  <dt>오프닝</dt>
                   <dd>
-                    <p>2026. 11. 12(화) - 11. 18(수)</p>
+                    <div className="text-base leading-6">2026. 11. 12(목) 16시</div>
+                    <div className="mt-1 text-xs leading-[22px]">※ 오프닝 당일은 16:00–18:00에만 관람 가능합니다.</div>
+                  </dd>
+                </div>
+                <div>
+                  <dt>전시 기간</dt>
+                  <dd>
+                    <div className="text-base leading-6">2026. 11. 12(목) - 11. 18(수)</div>
                     <dl className="about-opening-hours">
                       <div><dt>평일</dt><dd>09:00 - 18:00</dd></div>
                       <div><dt>주말</dt><dd>09:00 - 18:00</dd></div>
@@ -52,8 +61,8 @@ export default function AboutPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>장소</dt>
-                  <dd>공주대학교 천안캠퍼스 10공학관 1층 다목적홀<br />대한민국 충청남도 천안시 서북구 천안대로 1223-24</dd>
+                  <dt>전시 장소</dt>
+                  <dd><div className="text-base leading-6">공주대학교 천안캠퍼스 10공학관 1층 다목적홀</div><div className="text-xs leading-[22px]">(대한민국 충청남도 천안시 서북구 천안대로 1223-24)</div></dd>
                 </div>
                 <div>
                   <dt>인스타그램</dt>
@@ -103,3 +112,65 @@ export default function AboutPage() {
     </div>
   );
 }
+
+// Mobile composition is independent of the desktop exhibition layout.
+const mobileLayout = `
+  [@media(max-width:600px)]:[&_.about-container]:w-[calc(100%-48px)]!
+  [@media(max-width:600px)]:[&_.about-section]:py-8!
+  [@media(max-width:600px)]:[&_.about-introduction]:pt-[124px]!
+  [@media(max-width:600px)]:[&_.about-introduction-grid]:gap-6!
+  [@media(max-width:600px)]:[&_.about-introduction-image]:w-full!
+  [@media(max-width:600px)]:[&_.about-introduction-image]:max-h-[24svh]!
+  [@media(max-width:600px)]:[&_.about-introduction-image]:overflow-hidden
+  [@media(max-width:600px)]:[&_.about-introduction-image]:rounded-2xl
+  [@media(max-width:600px)]:[&_.about-introduction-copy_h1]:text-[40px]!
+  [@media(max-width:600px)]:[&_.about-introduction-copy_h2]:mt-6!
+  [@media(max-width:600px)]:[&_.about-introduction-copy_h2]:text-[20px]!
+  [@media(max-width:600px)]:[&_.about-introduction-copy_p]:text-[14px]!
+  [@media(max-width:600px)]:[&_.about-introduction-copy_p+p]:mt-3!
+  [@media(max-width:600px)]:[&_.about-section_h2]:leading-tight!
+  [@media(max-width:600px)]:[&_.about-schedule-grid]:grid-cols-[minmax(0,1fr)_100px]!
+  [@media(max-width:600px)]:[&_.about-schedule-grid]:gap-x-4!
+  [@media(max-width:600px)]:[&_.about-schedule-grid]:gap-y-7!
+  [@media(max-width:600px)]:[&_.about-schedule-copy]:contents
+  [@media(max-width:600px)]:[&_.about-schedule-copy>h2]:col-start-1
+  [@media(max-width:600px)]:[&_.about-schedule-copy>h2]:row-start-1
+  [@media(max-width:600px)]:[&_.about-schedule-copy>h2]:whitespace-normal!
+  [@media(max-width:600px)]:[&_.about-schedule-copy>h2]:text-[32px]!
+  [@media(max-width:600px)]:[&_.about-schedule-copy>h2]:max-w-[160px]
+  [@media(max-width:600px)]:[&_.about-poster]:col-start-2
+  [@media(max-width:600px)]:[&_.about-poster]:row-start-1
+  [@media(max-width:600px)]:[&_.about-poster]:w-full!
+  [@media(max-width:600px)]:[&_.about-poster]:-rotate-3
+  [@media(max-width:600px)]:[&_.about-schedule-details]:col-span-2
+  [@media(max-width:600px)]:[&_.about-schedule-details]:m-0!
+  [@media(max-width:600px)]:[&_.about-schedule-details]:[font-family:var(--font-pretendard),sans-serif]!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:grid!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:grid-cols-[64px_minmax(0,1fr)]
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:gap-3!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:border-t
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:border-black/15
+  [@media(max-width:600px)]:[&_.about-schedule-details>div]:pt-4
+  [@media(max-width:600px)]:[&_.about-schedule-details>div+div]:mt-4!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div>dt]:border-0!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div>dt]:p-0!
+  [@media(max-width:600px)]:[&_.about-schedule-details>div>dt]:text-[#726e67]
+  [@media(max-width:600px)]:[&_.about-schedule-details_dd>.text-base]:text-[14px]!
+  [@media(max-width:600px)]:[&_.about-opening-hours]:mt-2!
+  [@media(max-width:600px)]:[&_.about-directions-grid]:gap-6!
+  [@media(max-width:600px)]:[&_.about-directions-copy]:-order-1
+  [@media(max-width:600px)]:[&_.about-directions-copy_address]:mt-5!
+  [@media(max-width:600px)]:[&_.about-directions-copy_address]:text-[14px]!
+  [@media(max-width:600px)]:[&_.about-campus-map]:h-[46svh]!
+  [@media(max-width:600px)]:[&_.about-campus-map]:rounded-2xl
+  [@media(max-width:600px)]:[&_.about-phone]:rounded-full
+  [@media(max-width:600px)]:[&_.about-phone]:border
+  [@media(max-width:600px)]:[&_.about-phone]:border-black/15
+  [@media(max-width:600px)]:[&_.about-phone]:px-4
+  [@media(max-width:600px)]:[&_.about-phone]:py-2
+  [@media(max-width:600px)]:[&_.about-phone]:text-[14px]!
+  [@media(max-width:600px)]:[&_.about-faculty-grid]:gap-y-6!
+  [@media(max-width:600px)]:[&_.about-professor]:border-t-black/20!
+  [@media(max-width:600px)]:[&_.about-professor]:pt-3!
+  [@media(max-width:600px)]:[&_.about-team_h3]:text-[20px]!
+`;
