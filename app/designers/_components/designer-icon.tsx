@@ -29,7 +29,7 @@ export default function DesignerIcon({
 
   return (
     <span
-      className="designer-identity absolute top-[60px] left-[78px] size-[174px]"
+      className="designer-identity absolute top-[24.7934%] left-[23.6364%] aspect-square w-[52.7273%]"
       data-has-hover={hasHover && loadedHover === hoverImage}
     >
       <Image
