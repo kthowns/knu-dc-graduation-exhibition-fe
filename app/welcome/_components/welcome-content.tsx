@@ -21,7 +21,7 @@ export default function WelcomeContent() {
           <InvitationVideo />
         </div>
         <div className="welcome-introduction-copy-frame min-w-0 max-w-[400px] [@media(max-width:900px)]:max-w-[480px] [@media(max-width:600px)]:max-w-full [@media(max-width:600px)]:text-[clamp(12px,min(4vw,2svh),16px)] [overflow-wrap:anywhere]">
-          <div className="welcome-introduction-copy origin-top-left [transform:scale(var(--welcome-copy-scale,1))]">
+          <div className="welcome-introduction-copy origin-top-left [transform:scale(var(--welcome-copy-scale,1))] [&>p]:break-keep [&>p]:[overflow-wrap:normal]">
           <h1 id="welcome-title" className="m-0 text-[46px] leading-[22px] font-extrabold text-[var(--label-off)] [font-family:var(--font-orbitron),sans-serif] [@media(max-width:600px)]:text-[2.375em] [@media(max-width:600px)]:leading-none">{"c:\\> deploy"}</h1>
           <h2 className="mt-10 mb-0 text-2xl leading-[40px] font-bold tracking-[-0.192px] text-black [@media(max-width:600px)]:mt-[1.25em] [@media(max-width:600px)]:text-[1.375em] [@media(max-width:600px)]:leading-[1.5]">2026 공주대학교<br />디자인컨버전스학과 졸업전시회</h2>
           <p className="mt-2 mb-0 text-base leading-6 [@media(max-width:600px)]:mt-[1em] [@media(max-width:600px)]:text-[1em] [@media(max-width:600px)]:leading-[1.5]">졸업전시를 준비하며 쌓아 온 작업과 기록(ARCHIVE)을 전시라는 실제 공간에 배포(deploy)하는 과정을 의미합니다.</p>
@@ -35,30 +35,30 @@ export default function WelcomeContent() {
       <div className={`${container} grid grid-cols-2 items-center gap-16 [@media(max-width:1200px)]:gap-10 [@media(max-width:900px)]:grid-cols-1 [@media(max-width:900px)]:gap-8`}>
         <div className="welcome-schedule-copy min-w-0">
           <h2 id="welcome-schedule-title" className={heading}>졸업전시회 일정</h2>
-          <dl className="mt-[36px] mb-0 text-[14px] leading-[22px] [font-family:var(--font-jetbrains-mono),var(--font-pretendard),monospace] [@media(max-width:600px)]:text-xs">
-            <div className="flex items-start gap-4 [@media(max-width:600px)]:gap-3">
-              <dt className="shrink-0 border border-[#111318] px-1 whitespace-nowrap">오프닝</dt>
+          <dl className="mt-[36px] mb-0 text-[14px] leading-[22px] font-normal tabular-nums [font-family:var(--font-pretendard),sans-serif] [@media(max-width:600px)]:text-xs">
+            <div className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-4 [@media(max-width:600px)]:gap-3">
+              <dt className="w-fit border border-[#111318] px-1 whitespace-nowrap">오프닝</dt>
               <dd className="m-0 min-w-0 [overflow-wrap:anywhere]">
                 <p className="m-0">2026. 11. 12(목) 16시</p>
                 <p className="mt-1 mb-0 text-xs leading-[22px]">※ 오프닝 당일은 16:00–18:00에만 관람 가능합니다.</p>
               </dd>
             </div>
-            <div className="mt-10 flex items-start gap-4 [@media(max-width:600px)]:gap-3">
-              <dt className="shrink-0 border border-[#111318] px-1 whitespace-nowrap">전시 기간</dt>
+            <div className="mt-10 grid grid-cols-[72px_minmax(0,1fr)] items-start gap-4 [@media(max-width:600px)]:gap-3">
+              <dt className="w-fit border border-[#111318] px-1 whitespace-nowrap">전시 기간</dt>
               <dd className="m-0 min-w-0 [overflow-wrap:anywhere]">
                 <p className="m-0">2026. 11. 12(목) - 11. 18(수)</p>
                 <dl className="mt-4 mb-0">
-                  <div className="flex gap-[62px] leading-6 [@media(max-width:600px)]:gap-7"><dt>평일</dt><dd className="m-0">09:00 - 18:00</dd></div>
-                  <div className="flex gap-[62px] leading-6 [@media(max-width:600px)]:gap-7"><dt>주말</dt><dd className="m-0">09:00 - 18:00</dd></div>
+                  <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-[62px] leading-6 [@media(max-width:600px)]:gap-7"><dt>평일</dt><dd className="m-0">09:00 - 18:00</dd></div>
+                  <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-[62px] leading-6 [@media(max-width:600px)]:gap-7"><dt>주말</dt><dd className="m-0">09:00 - 18:00</dd></div>
                 </dl>
               </dd>
             </div>
-            <div className="mt-10 flex items-start gap-4 [@media(max-width:600px)]:gap-3">
-              <dt className="shrink-0 border border-[#111318] px-1 whitespace-nowrap">전시 장소</dt>
-              <dd className="m-0 min-w-0 [overflow-wrap:anywhere]">공주대학교 천안캠퍼스 10공학관 1층 다목적홀<br />(대한민국 충청남도 천안시 서북구 천안대로 1223-24)</dd>
+            <div className="mt-10 grid grid-cols-[72px_minmax(0,1fr)] items-start gap-4 [@media(max-width:600px)]:gap-3">
+              <dt className="w-fit border border-[#111318] px-1 whitespace-nowrap">전시 장소</dt>
+              <dd className="m-0 min-w-0 [overflow-wrap:anywhere]">국립공주대학교 천안공과대학 10공학관 1층 다목적홀<br />(대한민국 충청남도 천안시 서북구 천안대로 1223-24)</dd>
             </div>
-            <div className="mt-10 flex items-start gap-4 [@media(max-width:600px)]:gap-3">
-              <dt className="shrink-0 border border-[#111318] px-1 whitespace-nowrap">인스타그램</dt>
+            <div className="mt-10 grid grid-cols-[72px_minmax(0,1fr)] items-start gap-4 [@media(max-width:600px)]:gap-3">
+              <dt className="w-fit border border-[#111318] px-1 whitespace-nowrap">인스타그램</dt>
               <dd className="m-0 min-w-0 [overflow-wrap:anywhere]"><a href="https://www.instagram.com/kjdc_c_deploy/" target="_blank" rel="noreferrer" className="text-inherit no-underline hover:text-[var(--label-off)] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-4">@kjdc_c_deploy</a></dd>
             </div>
           </dl>
@@ -117,7 +117,6 @@ const mobileLayout = `
   [@media(max-width:600px)]:[&_.welcome-poster]:-rotate-3
   [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl]:col-span-2
   [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl]:m-0!
-  [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl]:[font-family:var(--font-pretendard),sans-serif]!
   [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl>div]:grid!
   [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl>div]:grid-cols-[64px_minmax(0,1fr)]
   [@media(max-width:600px)]:[&_.welcome-schedule-copy>dl>div]:gap-3!

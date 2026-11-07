@@ -24,16 +24,12 @@ export const directoryMobileStyles = `
   [@media(max-width:700px)]:[&_.designers-major-option>span]:rounded-full
   [@media(max-width:700px)]:[&_.designers-sort]:min-h-12
   [@media(max-width:700px)]:[&_.designers-sort]:rounded-full
-  [@media(max-width:700px)]:[&_.designers-grid]:gap-x-3
+  [@media(max-width:700px)]:[&_.designers-grid]:gap-x-12
   [@media(max-width:700px)]:[&_.designers-grid]:gap-y-4
   [@media(max-width:700px)]:[&_.directory-designer-card]:rounded-[20px]
-  [@media(max-width:700px)]:[&_.directory-designer-card]:border
-  [@media(max-width:700px)]:[&_.directory-designer-card]:border-black/5
-  [@media(max-width:700px)]:[&_.directory-designer-card]:bg-white/70
   [@media(max-width:700px)]:[&_.directory-designer-card]:px-3
   [@media(max-width:700px)]:[&_.directory-designer-card]:pt-5
   [@media(max-width:700px)]:[&_.directory-designer-card]:pb-4
-  [@media(max-width:700px)]:[&_.directory-designer-card]:active:bg-[#ff483c0a]
   [@media(max-width:700px)]:[&_.directory-designer-card_h2]:mt-4
   [@media(max-width:700px)]:[&_.directory-designer-card_p]:text-xs
   [@media(max-width:700px)]:[&_.directory-designer-card_p]:break-words
@@ -49,15 +45,14 @@ export const directoryMobileStyles = `
   [@media(max-width:700px)]:[&_.directory-project-controls_label>span]:text-[12px]
   [@media(max-width:700px)]:[&_.directory-project-controls>button]:min-h-11
   [@media(max-width:700px)]:[&_.directory-project-controls>button]:rounded-full
-  [@media(max-width:700px)]:[&_.directory-project-grid]:grid-cols-1!
   [@media(max-width:700px)]:[&_.directory-project-grid]:gap-y-8
   [@media(max-width:700px)]:[&_.directory-project-card]:border-0
+  [@media(max-width:700px)]:[&_.directory-project-card]:bg-transparent
   [@media(max-width:700px)]:[&_.directory-project-card]:p-0!
   [@media(max-width:700px)]:[&_.directory-project-card]:text-left
   [@media(max-width:700px)]:[&_.directory-project-card>img]:rounded-[20px]
   [@media(max-width:700px)]:[&_.directory-project-card>div]:rounded-[20px]
   [@media(max-width:700px)]:[&_.directory-project-card_h2]:mt-4
-  [@media(max-width:700px)]:[&_.directory-project-card_h2]:text-xl
   [@media(max-width:700px)]:[&_.directory-project-card_h2]:leading-7
   [@media(max-width:700px)]:[&_.directory-project-card_p]:mt-1
 `;
