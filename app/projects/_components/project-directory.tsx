@@ -101,7 +101,7 @@ function ProjectResults({ requestQuery, initialPage, status, filtered, reset }: 
         {projects.map((project, index) => <li key={project.id} className="min-w-0">
           <Link href={`/projects/${project.id}`} aria-label={`${project.title}, ${project.designerName} 프로젝트 상세 보기`} className={`directory-project-card group block rounded-[4px] border border-transparent px-[26px] pt-6 pb-2 text-center text-inherit no-underline transition-colors hover:border-[var(--label-off)] hover:bg-[#ff483c1a] focus-visible:border-[var(--label-off)] focus-visible:bg-[#ff483c1a] motion-reduce:transition-none [@media(max-width:700px)]:px-3 ${focus}`}>
             <ProjectThumbnail key={project.thumbnailUrl} project={project} eager={index === 0} />
-            <h2 className="mt-3 mb-0 text-base leading-8 font-semibold break-words text-[#1e1e1e] group-hover:text-[var(--label-off)] group-focus-visible:text-[var(--label-off)]">{project.title}</h2>
+            <h2 className="mt-3 mb-0 text-sm leading-8 font-semibold break-words text-[#1e1e1e] group-hover:text-[var(--label-off)] group-focus-visible:text-[var(--label-off)]">{project.title}</h2>
             <p className="m-0 text-sm leading-6 text-[#979797]">{project.designerName}</p>
           </Link>
         </li>)}

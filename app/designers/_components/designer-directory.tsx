@@ -111,7 +111,7 @@ function DirectoryResults({ requestQuery, initialPage, status, filtered, major, 
                     <Image className="designer-folder-active absolute top-0 left-0 h-full w-full max-w-none opacity-0 transition-opacity duration-[160ms] ease-[ease] group-hover/card:opacity-100 group-focus-visible/card:opacity-100 motion-reduce:transition-none" src="/images/designers/folder-active.svg" width={330} height={242} alt="" />
                     <DesignerIcon image={designer.image} hoverImage={designer.hoverImage} eager={index < 4} />
                   </div>
-                  <h2 className="mt-2 mb-0 text-base leading-[26px] font-semibold break-words text-[#1e1e1e] transition-colors duration-[160ms] ease-[ease] group-hover/card:text-[var(--label-off)] group-focus-visible/card:text-[var(--label-off)] motion-reduce:transition-none">{designer.name}</h2>
+                  <h2 className="mt-2 mb-0 text-sm leading-[26px] font-semibold break-words text-[#1e1e1e] transition-colors duration-[160ms] ease-[ease] group-hover/card:text-[var(--label-off)] group-focus-visible/card:text-[var(--label-off)] motion-reduce:transition-none">{designer.name}</h2>
                   <p className="m-0 text-sm leading-[23.8px] break-words text-[#979797]">{designer.englishName}</p>
                 </Link>
               </li>
