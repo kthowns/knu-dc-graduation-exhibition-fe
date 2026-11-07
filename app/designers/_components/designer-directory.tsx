@@ -62,7 +62,7 @@ function DesignerDirectoryView({ initialPage, status = "ready" }: DirectoryProps
         </div>
       </section>
 
-      <section className="designers-container w-full px-[100px] [@media(max-width:1100px)]:px-10 [@media(max-width:700px)]:px-6 designers-directory pt-7 pb-8" aria-label="디자이너 목록">
+      <section className="designers-container w-full px-[160px] [@media(max-width:1100px)]:px-10 [@media(max-width:700px)]:px-6 designers-directory pt-7 pb-8" aria-label="디자이너 목록">
         <DirectoryResults key={requestQuery} requestQuery={requestQuery} initialPage={isDefault ? initialPage : undefined} status={status} filtered={!isDefault} major={major} order={order} onMajorChange={setMajor} onOrderChange={setOrder} reset={reset} />
       </section>
     </div>
@@ -105,7 +105,7 @@ function DirectoryResults({ requestQuery, initialPage, status, filtered, major, 
             {designers.map((designer, index) => (
               <li className="min-w-0" key={designer.id}>
                 <Link className="directory-designer-card designer-card group/card mx-auto block w-full min-w-0 rounded-[10px] text-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-8" href={`/designers/${designer.id}`} aria-label={`${designer.name}, ${designer.major === "VISUAL" ? "시각" : "제품"} 디자인 상세 보기`}>
-                  <div className="designer-folder relative aspect-[330/242] w-full" aria-hidden="true">
+                  <div className="designer-folder relative mx-auto aspect-[330/242] w-[90%]" aria-hidden="true">
                     <Image className="designer-folder-outline absolute top-0 left-0 h-full w-full max-w-none" src="/images/designers/folder-outline.svg" width={330} height={242} alt="" />
                     <Image className="designer-folder-glow absolute -top-[1.24%] -left-[1.52%] h-[102.9%] w-[102.73%] max-w-none opacity-0 transition-opacity duration-[160ms] ease-[ease] group-hover/card:opacity-100 group-focus-visible/card:opacity-100 motion-reduce:transition-none" src="/images/designers/folder-glow.svg" width={339} height={249} alt="" />
                     <Image className="designer-folder-active absolute top-0 left-0 h-full w-full max-w-none opacity-0 transition-opacity duration-[160ms] ease-[ease] group-hover/card:opacity-100 group-focus-visible/card:opacity-100 motion-reduce:transition-none" src="/images/designers/folder-active.svg" width={330} height={242} alt="" />
