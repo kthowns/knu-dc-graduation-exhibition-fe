@@ -36,13 +36,6 @@
 .about-schedule-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
 .about-schedule-copy { padding-left: 0; }
 .about-schedule-copy h2 { white-space: nowrap; }
-.about-schedule-details { margin-top: 36.67px !important; font-family: var(--font-jetbrains-mono), var(--font-pretendard), monospace; font-size: 13px; font-weight: 400; line-height: 22.1px; }
-.about-schedule-details > div { display: flex; align-items: flex-start; gap: 16px; }
-.about-schedule-details > div + div { margin-top: 39px; }
-.about-schedule-details > div > dt { flex: none; padding: 0 4px; border: 1px solid #111318; line-height: 22.1px; white-space: nowrap; }
-.about-schedule-details > div > dd { min-width: 0; overflow-wrap: anywhere; }
-.about-opening-hours { margin-top: 14.68px !important; }
-.about-opening-hours div { display: flex; gap: 62px; line-height: 23.338px; }
 .about-poster { display: block; width: min(100%, 522px, calc((100svh - 32px) * 522 / 739)); justify-self: center; outline: 1px solid #726e67; outline-offset: -1px; box-shadow: 4px 4px 10px 2px #0003; }
 .about-poster img { display: block; width: 100%; height: auto; }
 
@@ -95,7 +88,6 @@ html:has(.about-page) { scroll-behavior: smooth; }
   .about-introduction-grid, .about-schedule-grid, .about-directions-grid { grid-template-columns: 1fr; gap: 32px; }
   .about-introduction-copy, .about-schedule-copy, .about-directions-copy { padding-top: 0; }
   .about-introduction-copy { max-width: 480px; }
-  .about-schedule-details > div > dd { white-space: normal; }
   .about-poster { max-width: 522px; justify-self: center; }
   .about-campus-map { max-width: 610px; justify-self: center; }
   .about-faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -120,9 +112,6 @@ html:has(.about-page) { scroll-behavior: smooth; }
   .about-introduction-copy p { font-size: 1em; line-height: 1.5; }
   .about-introduction-copy h2 + p { margin-top: 1em; }
   .about-introduction-copy p + p { margin-top: 1.5em; }
-  .about-schedule-details { font-size: 12px; }
-  .about-schedule-details > div { gap: 12px; }
-  .about-opening-hours div { gap: 28px; }
   .about-faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin-top: 24px; }
   .about-professor { min-width: 0; min-height: 0; border-top-width: 2px; }
   .about-professor h3 { font-size: 16px; line-height: 24px; word-break: keep-all; }

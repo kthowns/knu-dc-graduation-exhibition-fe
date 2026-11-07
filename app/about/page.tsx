@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="about-container about-schedule-grid">
             <div className="about-schedule-copy">
               <h2 id="schedule-title">졸업전시회 일정</h2>
-              <dl className="about-schedule-details">
+              <dl className="about-schedule-details mt-[36px]! text-[14px] leading-[22px] font-normal tabular-nums [font-family:var(--font-pretendard),sans-serif] [&>div]:grid [&>div]:grid-cols-[72px_minmax(0,1fr)] [&>div]:items-start [&>div]:gap-4 [&>div+div]:mt-10 [&>div>dt]:w-fit [&>div>dt]:border [&>div>dt]:border-[#111318] [&>div>dt]:px-1 [&>div>dt]:whitespace-nowrap [&>div>dd]:min-w-0 [&>div>dd]:[overflow-wrap:anywhere] [@media(max-width:600px)]:text-xs">
                 <div>
                   <dt>오프닝</dt>
                   <dd>
@@ -54,7 +54,7 @@ export default function AboutPage() {
                   <dt>전시 기간</dt>
                   <dd>
                     <div className="text-base leading-6">2026. 11. 12(목) - 11. 18(수)</div>
-                    <dl className="about-opening-hours">
+                    <dl className="about-opening-hours mt-4! [&>div]:grid [&>div]:grid-cols-[28px_minmax(0,1fr)] [&>div]:gap-[62px] [&>div]:leading-6 [@media(max-width:600px)]:[&>div]:gap-7">
                       <div><dt>평일</dt><dd>09:00 - 18:00</dd></div>
                       <div><dt>주말</dt><dd>09:00 - 18:00</dd></div>
                     </dl>
@@ -62,7 +62,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <dt>전시 장소</dt>
-                  <dd><div className="text-base leading-6">공주대학교 천안캠퍼스 10공학관 1층 다목적홀</div><div className="text-xs leading-[22px]">(대한민국 충청남도 천안시 서북구 천안대로 1223-24)</div></dd>
+                  <dd><div className="text-base leading-6">국립공주대학교 천안공과대학 10공학관 1층 다목적홀</div><div className="text-xs leading-[22px]">(대한민국 충청남도 천안시 서북구 천안대로 1223-24)</div></dd>
                 </div>
                 <div>
                   <dt>인스타그램</dt>
@@ -144,7 +144,6 @@ const mobileLayout = `
   [@media(max-width:600px)]:[&_.about-poster]:-rotate-3
   [@media(max-width:600px)]:[&_.about-schedule-details]:col-span-2
   [@media(max-width:600px)]:[&_.about-schedule-details]:m-0!
-  [@media(max-width:600px)]:[&_.about-schedule-details]:[font-family:var(--font-pretendard),sans-serif]!
   [@media(max-width:600px)]:[&_.about-schedule-details>div]:grid!
   [@media(max-width:600px)]:[&_.about-schedule-details>div]:grid-cols-[64px_minmax(0,1fr)]
   [@media(max-width:600px)]:[&_.about-schedule-details>div]:gap-3!
