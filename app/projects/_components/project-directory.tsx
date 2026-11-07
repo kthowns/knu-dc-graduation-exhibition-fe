@@ -64,7 +64,7 @@ function ProjectDirectoryView({ initialPage, initialTags, tagsError = false, sta
         <fieldset className="m-0 flex min-w-0 max-w-full flex-wrap gap-0.5 rounded-xl border border-[#1113180a] bg-[#e8eaed] p-1">
           <legend className="sr-only">프로젝트 유형 필터</legend>
           {types.map((option) => (
-            <label className="group/type relative cursor-pointer" key={option.value}>
+            <label className="group/type relative cursor-pointer before:pointer-events-none before:absolute before:top-1/2 before:-left-px before:h-[14px] before:w-px before:-translate-y-1/2 before:bg-black/15 before:content-[''] first-of-type:before:hidden" key={option.value}>
               <input className="peer absolute size-px opacity-0" type="radio" name="project-type" autoComplete="off" value={option.value} checked={type === option.value} onChange={() => setType(option.value)} />
               <span className="grid min-h-8 min-w-[46px] place-items-center rounded-lg px-3 py-1 text-sm leading-6 font-medium text-[#62666d] transition-[background,color,box-shadow] duration-150 ease-[ease] group-hover/type:bg-[#ffffff70] group-hover/type:text-[#111318] peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#d9362c] peer-checked:shadow-[0_1px_3px_#11131814] peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--label-off)] peer-focus-visible:outline-offset-2 motion-reduce:transition-none">{option.label}</span>
             </label>

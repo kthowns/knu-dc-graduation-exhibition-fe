@@ -210,7 +210,7 @@ async function ProfileContent({ params }: Props) {
               photos={designer.boothPhotos}
             />
           ) : (
-            <div className="grid aspect-[1240/675] w-full place-items-center bg-[#e8eaed] text-sm text-[#726e67]" role="img" aria-label="부스 사진 준비 중">
+            <div className="grid aspect-[1240/675] max-h-[max(120px,calc(100svh-160px))] w-full place-items-center bg-[#e8eaed] text-sm text-[#726e67]" role="img" aria-label="부스 사진 준비 중">
               Coming Soon
             </div>
           )}
