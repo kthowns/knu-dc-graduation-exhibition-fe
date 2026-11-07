@@ -1,9 +1,9 @@
 import type { Major } from "@/types/designers";
 
 const majors = [
-  { value: "ALL", label: "전체" },
-  { value: "VISUAL", label: "시각" },
-  { value: "INDUSTRIAL", label: "제품" },
+  { value: "ALL", label: "All" },
+  { value: "VISUAL", label: "Visual" },
+  { value: "INDUSTRIAL", label: "Product" },
 ] as const;
 
 interface DirectoryControlsProps {

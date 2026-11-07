@@ -36,7 +36,7 @@ export default function DesignerIcon({
         className="designer-icon-base scale-[0.85] object-contain transition-opacity duration-[160ms] ease-[ease] motion-reduce:transition-none"
         src={baseImage}
         fill
-        sizes="116px"
+        sizes="(max-width: 480px) 46vw, (max-width: 900px) 24vw, (max-width: 1200px) 16vw, 12vw"
         alt=""
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
@@ -47,7 +47,7 @@ export default function DesignerIcon({
           className="designer-icon-hover scale-[0.85] object-contain opacity-0 transition-opacity duration-[160ms] ease-[ease] motion-reduce:transition-none"
           src={hoverImage}
           fill
-          sizes="116px"
+          sizes="(max-width: 480px) 46vw, (max-width: 900px) 24vw, (max-width: 1200px) 16vw, 12vw"
           alt=""
           fetchPriority="low"
           onLoad={() => setLoadedHover(hoverImage)}
