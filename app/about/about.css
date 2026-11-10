@@ -23,8 +23,6 @@
 .about-section h2 { color: #ff483c; font-size: 32px; font-weight: 700; line-height: 54.4px; letter-spacing: -0.32px; }
 
 .about-introduction-grid { display: grid; grid-template-columns: minmax(0, 715fr) minmax(0, 400fr); align-items: center; gap: 64px; }
-.about-introduction-image { position: relative; width: 100%; aspect-ratio: 715 / 446; }
-.about-introduction-image img { object-fit: cover; }
 .about-introduction-copy { max-width: 400px; }
 .about-introduction-copy h1 { color: #ff483c; font-family: var(--font-orbitron), sans-serif; font-size: 46px; font-weight: 800; line-height: 20.4px; }
 .about-introduction-copy h2 { margin-top: 39.6px; color: #000; font-size: 24px; line-height: 40.8px; letter-spacing: -0.192px; }
@@ -100,7 +98,6 @@ html:has(.about-page) { scroll-behavior: smooth; }
 @media (max-width: 600px) {
   .about-container { width: calc(100% - 64px); }
   .about-schedule { padding-block: 16px; }
-  .about-introduction-image { width: min(100%, calc(28svh * 715 / 446)); justify-self: center; }
   .about-introduction-copy {
     max-width: 100%;
     font-size: clamp(12px, min(4vw, 2svh), 16px);
