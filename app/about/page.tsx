@@ -19,15 +19,15 @@ export default function AboutPage() {
   return (
     <div className={`about-page ${mobileLayout}`}>
       <SectionScroll />
-      <ImagePreview selector=".about-introduction-image img, .about-poster img, .about-campus-map" />
+      <ImagePreview selector=".about-poster img, .about-campus-map" />
       <SectionNavigation />
       <a className="exhibition-skipLink" href="#introduction">본문으로 이동</a>
       <ExhibitionHeader active="about" />
       <main>
         <section className="about-section about-introduction" id="introduction" aria-labelledby="about-title">
           <div className="about-container about-introduction-grid">
-            <div className="about-introduction-image">
-              <Image src="/images/shared/image-placeholder.png" fill sizes="(max-width: 900px) 90vw, 715px" alt="전시 소개 이미지 준비 중" preload />
+            <div className="relative flex aspect-[715/446] w-full min-w-0 items-center [@media(max-width:600px)]:ml-[calc((100%-100vw)/2)] [@media(max-width:600px)]:aspect-auto [@media(max-width:600px)]:w-screen">
+              <iframe src="https://www.youtube.com/embed/fCtwNmhH1P4?autoplay=1&playsinline=1&loop=1&playlist=fCtwNmhH1P4" title="졸업전시회 아이덴티티 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="aspect-video w-full border-0" />
             </div>
             <div className="about-introduction-copy">
               <h1 id="about-title">{"c:\\> deploy"}</h1>
@@ -119,10 +119,6 @@ const mobileLayout = `
   [@media(max-width:600px)]:[&_.about-section]:py-8!
   [@media(max-width:600px)]:[&_.about-introduction]:pt-[124px]!
   [@media(max-width:600px)]:[&_.about-introduction-grid]:gap-6!
-  [@media(max-width:600px)]:[&_.about-introduction-image]:w-full!
-  [@media(max-width:600px)]:[&_.about-introduction-image]:max-h-[24svh]!
-  [@media(max-width:600px)]:[&_.about-introduction-image]:overflow-hidden
-  [@media(max-width:600px)]:[&_.about-introduction-image]:rounded-2xl
   [@media(max-width:600px)]:[&_.about-introduction-copy_h1]:text-[40px]!
   [@media(max-width:600px)]:[&_.about-introduction-copy_h2]:mt-6!
   [@media(max-width:600px)]:[&_.about-introduction-copy_h2]:text-[20px]!

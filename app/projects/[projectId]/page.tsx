@@ -67,6 +67,9 @@ async function ProjectContent({ params }: Props) {
       {project.hashtags.length > 0 && <ul className="mt-12 mb-0 flex list-none flex-wrap gap-x-3 gap-y-2 p-0 text-base leading-6 text-[var(--label-off)]" aria-label="프로젝트 해시태그">
         {project.hashtags.map(tag => <li key={tag.id} className="min-w-0 max-w-full break-words [overflow-wrap:anywhere]"># {tag.name}</li>)}
       </ul>}
+      {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label="프로젝트 바로가기 (새 탭)" className="mt-8 inline-flex min-h-12 rounded-[10px] items-center justify-center gap-6 border border-current px-5 py-3 text-sm font-semibold text-[var(--label-off)] no-underline transition-colors hover:border-[var(--label-off)] hover:bg-[var(--label-off)] hover:text-[var(--background)] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-4 motion-reduce:transition-none">
+        <span>바로가기</span><span aria-hidden="true" className="text-xl leading-6">↗</span>
+      </a>}
     </div>
   </article>;
 }

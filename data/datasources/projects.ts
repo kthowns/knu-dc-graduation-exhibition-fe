@@ -21,6 +21,7 @@ export type ProjectDetailDto = {
   title: string;
   type: ProjectType;
   content: string;
+  url?: string | null;
   designer: DesignerDto;
   hashtags: { id: string; hashtagId: string; hashtagName: string }[];
   files: ProjectFile[];

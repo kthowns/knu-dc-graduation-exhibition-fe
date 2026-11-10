@@ -25,6 +25,7 @@ export type ProjectDetail = {
   title: string;
   type: ProjectType;
   content: string;
+  url: string | null;
   designer: { id: string; name: string; englishName: string; image: string | null };
   hashtags: Hashtag[];
   files: ProjectFile[];
