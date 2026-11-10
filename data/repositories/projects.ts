@@ -12,6 +12,17 @@ function resolveMediaUrl(value: string | null | undefined) {
   return url.href;
 }
 
+function resolveProjectUrl(value: string | null | undefined): string | null {
+  if (!value?.trim()) return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function validatePage<T>(result: PageResponse<T>, page: number) {
   if (!Array.isArray(result.content) || typeof result.hasNext !== "boolean" || result.page !== page) {
     throw new Error("Invalid page response");
@@ -84,6 +95,7 @@ export const getProjectDetail = cache(async (id: string): Promise<ProjectDetail 
   }).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
   return {
     id: detail.id, title: detail.title, type: detail.type, content: detail.content,
+    url: resolveProjectUrl(detail.url),
     designer: { id: detail.designer.id, name: detail.designer.name, englishName: detail.designer.englishName,
       image: resolveMediaUrl(icon?.url) },
     hashtags: detail.hashtags.map(tag => {
