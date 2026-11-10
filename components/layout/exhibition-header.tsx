@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import "./exhibition-header.css";
 import { resetCurrentDirectory } from "@/lib/use-directory-navigation-key";
+import GuestbookShell from "@/components/guestbook/guestbook-shell";
 
 const menuItems = [
   { label: "About", href: "/about", key: "about" },
@@ -14,6 +15,9 @@ const menuItems = [
 
 export default function ExhibitionHeader({ active }: { active?: "about" | "designers" | "projects" }) {
   const [open, setOpen] = useState(false);
+  const [guestbookOpen, setGuestbookOpen] = useState(false);
+  const [guestbookMinimized, setGuestbookMinimized] = useState(false);
+  const guestbookButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -41,6 +45,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
   }, [open]);
 
   return (
+    <>
     <header ref={header} className="exhibition-header" data-menu-open={open}>
       <Link className="exhibition-logo" href="/home" aria-label="졸업전시회 홈" onClick={() => setOpen(false)}>
         {"c:\\> deploy"}
@@ -65,11 +70,19 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
             );
           })}
         </nav>
-        <button className="exhibition-guestbook" type="button" disabled title="준비 중">
-          <span>Guest Book</span><span className="exhibition-menu-soon">준비 중</span>
+        <button ref={guestbookButton} className="exhibition-guestbook cursor-pointer hover:border-[#ff483c] hover:text-[#ff483c]" type="button" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
+          <span>Guest Book</span>
         </button>
         <p className="exhibition-menu-footer">KJDC 19TH<br />GRADUATION EXHIBITION / 2026</p>
       </div>
     </header>
+    {guestbookOpen && <GuestbookShell minimized={guestbookMinimized} onMinimize={() => setGuestbookMinimized(true)} onRestore={() => setGuestbookMinimized(false)} onClose={() => {
+      setGuestbookOpen(false);
+      requestAnimationFrame(() => {
+        if (window.matchMedia("(max-width: 1000px)").matches) toggle.current?.focus();
+        else guestbookButton.current?.focus();
+      });
+    }} />}
+    </>
   );
 }
