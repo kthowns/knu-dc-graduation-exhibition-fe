@@ -87,6 +87,7 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
           onMinimize={onMinimize}
           onMaximize={() => setMaximized((value) => !value)}
         />
+        <GuestbookCommandActions busy={busy} confirming={confirming} onExecute={executeCommand} onDismiss={() => requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))} />
         <div ref={terminal} onClick={() => {
           if (window.getSelection()?.toString()) return;
           input.current?.focus({ preventScroll: true });
@@ -121,7 +122,6 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
           </form>
           <p className="m-0 whitespace-pre-wrap break-words text-[#726e67]" role="status" aria-live="polite">{busy ? "처리 중..." : completionCandidates.join("  ")}</p>
         </div>
-        <GuestbookCommandActions busy={busy} confirming={confirming} onExecute={executeCommand} onDismiss={() => requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))} />
       </section>
     </dialog>
     {minimized && <button ref={restoreButton} type="button" onClick={onRestore} aria-label="최소화된 방명록 창 복원" className="fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9dde3] bg-white px-4 py-3 text-sm text-[#111318] shadow-lg [font-family:var(--font-jetbrains-mono),monospace] hover:bg-[#f3f4f6] focus-visible:outline-2 focus-visible:outline-[#ff483c] sm:right-8">
