@@ -76,10 +76,6 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
             <Image src="/images/guestbook/terminal.svg" width={40} height={40} alt="" aria-hidden="true" />
             <span>terminal</span>
           </button>
-          <button className="inline-flex min-h-16 cursor-default flex-col items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace]" type="button" disabled title="준비 중" aria-label="Guest Book (준비 중)">
-            <Image src="/images/guestbook/guestbook.svg" width={40} height={40} alt="" aria-hidden="true" />
-            <span>Guest Book</span>
-          </button>
         </div>
         <p className="exhibition-menu-footer">KJDC 19TH<br />GRADUATION EXHIBITION / 2026</p>
       </div>

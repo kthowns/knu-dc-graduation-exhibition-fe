@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { completeGuestbookCommand, formatGuestbookPath, guestbookHomePath, GuestbookTerminal, type TerminalResult } from "@/lib/guestbook";
+import GuestbookCommandActions from "./guestbook-command-actions";
 
 export default function GuestbookShell({ minimized, onMinimize, onRestore, onClose }: {
   minimized: boolean;
@@ -47,6 +48,29 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
     if (element) element.scrollTop = element.scrollHeight;
   }, [history]);
 
+  async function executeCommand(submitted: string): Promise<TerminalResult | undefined> {
+    if (submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    const reply = session.awaitingConfirmation;
+    setHistory((entries) => [...entries, { command: submitted, path: currentPath, reply, output: "" }]);
+    setCommand("");
+    setCompletionCandidates([]);
+    try {
+      const result = await session.execute(submitted, currentPath);
+      setHistory((entries) => entries.map((entry, index) => index === entries.length - 1
+        ? { ...entry, output: result.output, error: result.error }
+        : entry));
+      if (result.nextPath !== undefined) setCurrentPath(result.nextPath);
+      setConfirming(session.awaitingConfirmation);
+      requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+      return result;
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
+  }
+
   return createPortal(
     <>
     <dialog
@@ -63,7 +87,10 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
           onMinimize={onMinimize}
           onMaximize={() => setMaximized((value) => !value)}
         />
-        <div ref={terminal} className="min-h-0 flex-1 overflow-y-auto p-4 text-sm leading-6 [font-family:var(--font-jetbrains-mono),var(--font-pretendard),monospace] sm:text-base">
+        <div ref={terminal} onClick={() => {
+          if (window.getSelection()?.toString()) return;
+          input.current?.focus({ preventScroll: true });
+        }} className="min-h-0 flex-1 overflow-y-auto p-4 text-sm leading-6 [font-family:var(--font-jetbrains-mono),var(--font-pretendard),monospace] sm:text-base">
           <p className="m-0">KJDC 19th Graduation Exhibition</p>
           <p className="m-0">Guest Book</p>
           <p className="mt-2 mb-6 text-[#726e67]">help를 입력하면 사용 가능한 명령어를 확인할 수 있습니다.</p>
@@ -76,27 +103,9 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
               {entry.output && <pre className={`m-0 mb-2 whitespace-pre-wrap break-words font-[inherit] text-[inherit] leading-[inherit] ${entry.error ? "text-[#c7352a]" : "text-inherit"}`}>{entry.output}</pre>}
             </div>)}
           </div>
-          <form className="flex items-start gap-2" onSubmit={async (event) => {
+          <form className="flex items-start gap-2" onSubmit={(event) => {
             event.preventDefault();
-            if (submitting.current) return;
-            submitting.current = true;
-            setBusy(true);
-            const submitted = command;
-            const reply = session.awaitingConfirmation;
-            setHistory((entries) => [...entries, { command: submitted, path: currentPath, reply, output: "" }]);
-            setCommand("");
-            setCompletionCandidates([]);
-            try {
-              const result = await session.execute(submitted, currentPath);
-              setHistory((entries) => entries.map((entry, index) => index === entries.length - 1
-                ? { ...entry, output: result.output, error: result.error }
-                : entry));
-              if (result.nextPath !== undefined) setCurrentPath(result.nextPath);
-              setConfirming(session.awaitingConfirmation);
-            } finally {
-              submitting.current = false;
-              setBusy(false);
-            }
+            void executeCommand(command);
           }}>
             {confirming ? <span aria-hidden="true">&gt;</span> : <TerminalPrompt path={currentPath} />}
             <input ref={input} aria-label={confirming ? "방명록 작성 확인 (y/n)" : "터미널 명령어"} readOnly={busy} aria-busy={busy} value={command} onChange={(event) => { setCommand(event.target.value); setCompletionCandidates([]); }} onKeyDown={(event) => {
@@ -112,6 +121,7 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
           </form>
           <p className="m-0 whitespace-pre-wrap break-words text-[#726e67]" role="status" aria-live="polite">{busy ? "처리 중..." : completionCandidates.join("  ")}</p>
         </div>
+        <GuestbookCommandActions busy={busy} confirming={confirming} onExecute={executeCommand} onDismiss={() => requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))} />
       </section>
     </dialog>
     {minimized && <button ref={restoreButton} type="button" onClick={onRestore} aria-label="최소화된 방명록 창 복원" className="fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9dde3] bg-white px-4 py-3 text-sm text-[#111318] shadow-lg [font-family:var(--font-jetbrains-mono),monospace] hover:bg-[#f3f4f6] focus-visible:outline-2 focus-visible:outline-[#ff483c] sm:right-8">
