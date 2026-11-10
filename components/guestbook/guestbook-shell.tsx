@@ -54,20 +54,16 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
       aria-labelledby="guestbook-shell-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black/40 p-4 backdrop:bg-transparent open:flex open:items-center open:justify-center sm:p-8"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black/30 p-4 backdrop:bg-transparent open:flex open:items-center open:justify-center sm:p-8"
     >
-      <section className={`flex max-h-full w-full flex-col overflow-hidden rounded-xl border border-[#d9dde3] bg-white text-[#111318] shadow-[0_24px_80px_#0004] ${maximized ? "h-full max-w-none" : "max-w-[860px]"}`}>
-        <div className="grid min-h-12 shrink-0 grid-cols-[84px_minmax(0,1fr)_84px] items-center border-b border-[#d9dde3] bg-[#f3f4f6] px-2 sm:px-4">
-          <div className="relative grid h-11 grid-cols-3">
-            <Image src="/images/designers/title-dots.svg" width={68} height={12} alt="" aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2" />
-            <button type="button" onClick={onClose} aria-label="방명록 창 닫기" title="닫기" className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
-            <button type="button" onClick={onMinimize} aria-label="방명록 창 최소화" title="최소화" className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
-            <button type="button" onClick={() => setMaximized((value) => !value)} aria-label={maximized ? "방명록 창 원래 크기로 복원" : "방명록 창 최대화"} aria-pressed={maximized} title={maximized ? "원래 크기로 복원" : "최대화"} className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
-          </div>
-          <h2 id="guestbook-shell-title" className="m-0 min-w-0 truncate text-center text-xs leading-5 font-medium [font-family:var(--font-jetbrains-mono),monospace] sm:text-sm">Guest Book — bash</h2>
-          <span aria-hidden="true" />
-        </div>
-        <div ref={terminal} className={`min-h-0 flex-1 overflow-y-auto p-4 text-sm leading-6 [font-family:var(--font-jetbrains-mono),var(--font-pretendard),monospace] sm:text-base ${maximized ? "" : "h-[min(420px,60dvh)]"}`}>
+      <section className={`flex max-h-full w-full flex-col overflow-hidden rounded-xl border border-black/15 bg-white text-[#25282d] shadow-[0_24px_80px_#0003] [font-family:var(--font-pretendard),sans-serif] ${maximized ? "h-full" : "h-[480px] max-w-[860px]"}`}>
+        <TerminalTitlebar
+          maximized={maximized}
+          onClose={onClose}
+          onMinimize={onMinimize}
+          onMaximize={() => setMaximized((value) => !value)}
+        />
+        <div ref={terminal} className="min-h-0 flex-1 overflow-y-auto p-4 text-sm leading-6 [font-family:var(--font-jetbrains-mono),var(--font-pretendard),monospace] sm:text-base">
           <p className="m-0">KJDC 19th Graduation Exhibition</p>
           <p className="m-0">Guest Book</p>
           <p className="mt-2 mb-6 text-[#726e67]">help를 입력하면 사용 가능한 명령어를 확인할 수 있습니다.</p>
@@ -119,8 +115,8 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
       </section>
     </dialog>
     {minimized && <button ref={restoreButton} type="button" onClick={onRestore} aria-label="최소화된 방명록 창 복원" className="fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9dde3] bg-white px-4 py-3 text-sm text-[#111318] shadow-lg [font-family:var(--font-jetbrains-mono),monospace] hover:bg-[#f3f4f6] focus-visible:outline-2 focus-visible:outline-[#ff483c] sm:right-8">
-      <Image src="/images/designers/title-dots.svg" width={68} height={12} alt="" aria-hidden="true" />
-      Guest Book
+      <Image src="/images/guestbook/terminal.svg" width={24} height={24} alt="" aria-hidden="true" />
+      terminal
     </button>}
     </>,
     document.body,
@@ -133,4 +129,25 @@ function TerminalPrompt({ path }: { path: string }) {
     <span>{formatGuestbookPath(path)}</span>
     <span>$</span>
   </span>;
+}
+
+function TerminalTitlebar({ maximized, onClose, onMinimize, onMaximize }: {
+  maximized: boolean;
+  onClose: () => void;
+  onMinimize: () => void;
+  onMaximize: () => void;
+}) {
+  return <div className="grid min-h-14 shrink-0 grid-cols-[84px_minmax(0,1fr)_84px] items-center border-b border-black/10 bg-[#f3f3f3] px-4">
+          <div className="relative grid h-11 grid-cols-3">
+            <Image src="/images/designers/title-dots.svg" width={68} height={12} alt="" aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2" />
+            <button type="button" onClick={onClose} aria-label="방명록 창 닫기" title="닫기" className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
+            <button type="button" onClick={onMinimize} aria-label="방명록 창 최소화" title="최소화" className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
+            <button type="button" onClick={() => onMaximize()} aria-label={maximized ? "방명록 창 원래 크기로 복원" : "방명록 창 최대화"} aria-pressed={maximized} title={maximized ? "원래 크기로 복원" : "최대화"} className="relative cursor-pointer rounded-md border-0 bg-transparent hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#ff483c]" />
+          </div>
+    <h2 id="guestbook-shell-title" className="m-0 flex min-w-0 items-center justify-center gap-2 text-sm font-semibold">
+      <Image src="/images/guestbook/terminal.svg" width={20} height={20} alt="" aria-hidden="true" className="size-5 object-contain" />
+      <span className="truncate">terminal</span>
+    </h2>
+    <span aria-hidden="true" />
+  </div>;
 }

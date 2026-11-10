@@ -51,22 +51,6 @@
 .exhibition-header button:focus-visible { outline: 2px solid var(--label-off); outline-offset: 4px; }
 .exhibition-menu-soon { font-size: 10px; line-height: 16px; color: #726e67; font-weight: 400; }
 .exhibition-navigation .exhibition-menu-soon { display: none; }
-.exhibition-guestbook {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  margin-left: auto;
-  padding: 10px 16px;
-  border: 1px solid #d9dde3;
-  border-radius: 4px;
-  background: transparent;
-  color: #726e67;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 12px;
-  line-height: 20px;
-  white-space: nowrap;
-}
 
 .exhibition-menu-toggle,
 .exhibition-menu-index,
@@ -96,7 +80,6 @@
   .exhibition-menu-index { display: block; margin-right: 16px; color: #726e67; font-family: var(--font-jetbrains-mono), monospace; font-size: 10px; }
   .exhibition-menu-arrow { display: block; margin-left: auto; font-size: 20px; }
   .exhibition-navigation .exhibition-menu-soon { display: block; margin-left: auto; }
-  .exhibition-guestbook { justify-content: space-between; width: 100%; margin: 24px 0 0; min-height: 48px; padding: 12px 16px; }
   .exhibition-menu-footer { display: block; margin: 24px 0 0; color: #726e67; font-family: var(--font-jetbrains-mono), monospace; font-size: 10px; line-height: 18px; }
 }
 

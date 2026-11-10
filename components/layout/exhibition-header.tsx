@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./exhibition-header.css";
 import { resetCurrentDirectory } from "@/lib/use-directory-navigation-key";
@@ -17,7 +18,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
   const [open, setOpen] = useState(false);
   const [guestbookOpen, setGuestbookOpen] = useState(false);
   const [guestbookMinimized, setGuestbookMinimized] = useState(false);
-  const guestbookButton = useRef<HTMLButtonElement>(null);
+  const terminalButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -70,9 +71,16 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
             );
           })}
         </nav>
-        <button ref={guestbookButton} className="exhibition-guestbook cursor-pointer hover:border-[#ff483c] hover:text-[#ff483c]" type="button" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
-          <span>Guest Book</span>
-        </button>
+        <div className="ml-auto flex items-center gap-2 [@media(max-width:1000px)]:mt-6 [@media(max-width:1000px)]:ml-0">
+          <button ref={terminalButton} className="inline-flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace] hover:border-[var(--label-off)] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:text-[var(--label-off)]" type="button" aria-label="terminal 열기" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
+            <Image src="/images/guestbook/terminal.svg" width={40} height={40} alt="" aria-hidden="true" />
+            <span>terminal</span>
+          </button>
+          <button className="inline-flex min-h-16 cursor-default flex-col items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace]" type="button" disabled title="준비 중" aria-label="Guest Book (준비 중)">
+            <Image src="/images/guestbook/guestbook.svg" width={40} height={40} alt="" aria-hidden="true" />
+            <span>Guest Book</span>
+          </button>
+        </div>
         <p className="exhibition-menu-footer">KJDC 19TH<br />GRADUATION EXHIBITION / 2026</p>
       </div>
     </header>
@@ -80,7 +88,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
       setGuestbookOpen(false);
       requestAnimationFrame(() => {
         if (window.matchMedia("(max-width: 1000px)").matches) toggle.current?.focus();
-        else guestbookButton.current?.focus();
+        else terminalButton.current?.focus();
       });
     }} />}
     </>
