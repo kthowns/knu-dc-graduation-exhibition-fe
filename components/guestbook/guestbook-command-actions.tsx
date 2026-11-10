@@ -24,7 +24,7 @@ export default function GuestbookCommandActions({ busy, confirming, onExecute, o
     if (writing) author.current?.focus();
   }, [writing]);
 
-  return <div className="max-h-[65%] shrink-0 overflow-y-auto border-t border-[#d9dde3] bg-[#f3f4f6] p-3 sm:px-4">
+  return <div className="max-h-[65%] shrink-0 overflow-y-auto border-b border-[#d9dde3] bg-[#f3f4f6] p-3 sm:px-4">
     <button type="button" aria-expanded={expanded} aria-controls="guestbook-gui-controls" onClick={() => setExpanded((value) => !value)} className="inline-flex min-h-8 cursor-pointer items-center gap-2 rounded border-0 bg-transparent px-2 py-1 text-sm text-[#726e67] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--label-off)]">
       <span>GUI</span>
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={`size-4 ${expanded ? "rotate-180" : ""}`}>
