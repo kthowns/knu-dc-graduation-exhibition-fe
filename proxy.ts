@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getMaintenanceSettings, isPageOpen } from "./lib/maintenance";
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/guestbooks-data") return NextResponse.next();
   if (request.nextUrl.pathname === "/welcome") return NextResponse.next();
   const settings = getMaintenanceSettings();
   const dataPage = request.nextUrl.pathname === "/designers-data" ? "/designers"

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./exhibition-header.css";
 import { resetCurrentDirectory } from "@/lib/use-directory-navigation-key";
+import GuestbookShell from "@/components/guestbook/guestbook-shell";
 
 const menuItems = [
   { label: "About", href: "/about", key: "about" },
@@ -14,6 +16,9 @@ const menuItems = [
 
 export default function ExhibitionHeader({ active }: { active?: "about" | "designers" | "projects" }) {
   const [open, setOpen] = useState(false);
+  const [guestbookOpen, setGuestbookOpen] = useState(false);
+  const [guestbookMinimized, setGuestbookMinimized] = useState(false);
+  const terminalButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -41,6 +46,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
   }, [open]);
 
   return (
+    <>
     <header ref={header} className="exhibition-header" data-menu-open={open}>
       <Link className="exhibition-logo" href="/home" aria-label="졸업전시회 홈" onClick={() => setOpen(false)}>
         {"c:\\> deploy"}
@@ -65,11 +71,22 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
             );
           })}
         </nav>
-        <button className="exhibition-guestbook" type="button" disabled title="준비 중">
-          <span>Guest Book</span><span className="exhibition-menu-soon">준비 중</span>
-        </button>
+        <div className="ml-auto flex items-center gap-2 [@media(max-width:1000px)]:mt-6 [@media(max-width:1000px)]:ml-0">
+          <button ref={terminalButton} className="inline-flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace] hover:border-[var(--label-off)] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:text-[var(--label-off)]" type="button" aria-label="terminal 열기" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
+            <Image src="/images/guestbook/terminal.svg" width={40} height={40} alt="" aria-hidden="true" />
+            <span>terminal</span>
+          </button>
+        </div>
         <p className="exhibition-menu-footer">KJDC 19TH<br />GRADUATION EXHIBITION / 2026</p>
       </div>
     </header>
+    {guestbookOpen && <GuestbookShell minimized={guestbookMinimized} onMinimize={() => setGuestbookMinimized(true)} onRestore={() => setGuestbookMinimized(false)} onClose={() => {
+      setGuestbookOpen(false);
+      requestAnimationFrame(() => {
+        if (window.matchMedia("(max-width: 1000px)").matches) toggle.current?.focus();
+        else terminalButton.current?.focus();
+      });
+    }} />}
+    </>
   );
 }

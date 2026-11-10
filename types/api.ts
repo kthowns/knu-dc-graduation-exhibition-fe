@@ -6,3 +6,9 @@ export type PageResponse<T> = {
   totalElements: number | null;
   hasNext: boolean;
 };
+
+export type ErrorResponse = {
+  errorCode: string;
+  message: string;
+  errors: Record<string, string>;
+};
