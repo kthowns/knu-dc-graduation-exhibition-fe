@@ -119,5 +119,5 @@ function ProjectThumbnail({ project, eager }: { project: Project; eager: boolean
   if (!project.thumbnailUrl || failed) {
     return <div className="grid aspect-[344/256] w-full place-items-center bg-[#e8eaed] text-sm text-[#726e67]">이미지 준비 중</div>;
   }
-  return <Image src={project.thumbnailUrl} unoptimized width={344} height={256} sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 68px) / 2), (max-width: 900px) calc((100vw - 204px) / 2), (max-width: 1100px) calc((100vw - 282px) / 3), (max-width: 1200px) calc((100vw - 402px) / 3), calc((100vw - 476px) / 4)" preload={eager} onError={() => setFailed(true)} alt={`${project.title} 작품`} className="aspect-[344/256] h-auto w-full object-cover" />;
+  return <Image src={project.thumbnailUrl} width={344} height={256} sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 700px) calc((100vw - 68px) / 2), (max-width: 900px) calc((100vw - 204px) / 2), (max-width: 1100px) calc((100vw - 282px) / 3), (max-width: 1200px) calc((100vw - 402px) / 3), calc((100vw - 476px) / 4)" preload={eager} onError={() => setFailed(true)} alt={`${project.title} 작품`} className="aspect-[344/256] h-auto w-full object-cover" />;
 }
