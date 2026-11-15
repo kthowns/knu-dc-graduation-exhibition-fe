@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import type { BoothPhoto } from "@/types/designers";
+import ImagePreview from "@/components/image-preview";
 
 export default function BoothCarousel({ photos }: { photos: BoothPhoto[] }) {
   const [index, setIndex] = useState(0);
@@ -51,6 +52,8 @@ export default function BoothCarousel({ photos }: { photos: BoothPhoto[] }) {
     }
   }
   return (
+    <div>
+    <ImagePreview selector=".booth-previewable-image" />
     <div role="region" aria-roledescription="carousel" aria-label="프로젝트 부스 사진" onKeyDown={(event) => {
       if (!multiple) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -73,7 +76,7 @@ export default function BoothCarousel({ photos }: { photos: BoothPhoto[] }) {
               {failed.includes(photo.url) ? (
                 <div className="grid h-full place-items-center px-6 text-center text-sm text-[#726e67]">부스 사진을 불러오지 못했습니다.</div>
               ) : (
-                <Image src={photo.url} fill sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), calc(100vw - 200px)" alt={`${photo.title} 부스 사진`} draggable={false} className="object-contain" onError={() => setFailed((current) => [...current, photo.url])} />
+                <Image src={photo.url} fill sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 80px), calc(100vw - 200px)" alt={`${photo.title} 부스 사진`} draggable={false} className="booth-previewable-image object-contain" onError={() => setFailed((current) => [...current, photo.url])} />
               )}
             </div>
           ))}
@@ -91,6 +94,7 @@ export default function BoothCarousel({ photos }: { photos: BoothPhoto[] }) {
         <span className="min-w-0 break-words">{photos[index].title}</span>
         {multiple && <span className="shrink-0 tabular-nums">{index + 1} / {photos.length}</span>}
       </div>
+    </div>
     </div>
   );
 }
