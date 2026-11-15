@@ -29,7 +29,7 @@ if (action === "up" || action === "restart") {
   const envPath = new URL("../.env", import.meta.url);
   if (!existsSync(envPath)) {
     copyFileSync(new URL("../.env.example", import.meta.url), envPath);
-    console.log("Created .env from .env.example. Edit it to configure maintenance mode.");
+    console.log("Created .env from .env.example. Edit it to configure the application.");
   }
 }
 

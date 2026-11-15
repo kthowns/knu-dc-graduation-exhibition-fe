@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
 const messages = [
@@ -12,16 +11,12 @@ const messages = [
   { text: "> deploy complete. ", result: "welcome.", delay: "4.0547s", duration: "0.2541s" },
 ];
 
-export default function Intro({ canNavigateToHome, openPages }: {
-  canNavigateToHome: boolean;
-  openPages: { href: string; label: string }[];
-}) {
+export default function Intro() {
   const router = useRouter();
-  const [showMaintenanceMessage, setShowMaintenanceMessage] = useState(false);
   const lastMessage = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (canNavigateToHome) router.prefetch("/home");
+    router.prefetch("/home");
 
     const element = lastMessage.current;
     if (!element) return;
@@ -48,8 +43,7 @@ export default function Intro({ canNavigateToHome, openPages }: {
       const remainingDelay = Math.max(0, 1000 - elapsedAfterAnimation);
       navigationTimer = setTimeout(() => {
         if (disposed) return;
-        if (canNavigateToHome) router.replace("/home");
-        else setShowMaintenanceMessage(true);
+        router.replace("/home");
       }, remainingDelay);
     }
 
@@ -67,7 +61,7 @@ export default function Intro({ canNavigateToHome, openPages }: {
       disposed = true;
       clearTimeout(navigationTimer);
     };
-  }, [router, canNavigateToHome]);
+  }, [router]);
   return (
     <main className="intro-shell">
       <div className="intro-scene">
@@ -95,18 +89,6 @@ export default function Intro({ canNavigateToHome, openPages }: {
             </div>
           ))}
         </div>
-        {showMaintenanceMessage && (
-          <section className="intro-maintenance" aria-live="polite">
-            <p>현재 준비 중입니다.</p>
-            {openPages.length > 0 && (
-              <nav aria-label="공개된 페이지">
-                {openPages.map((page) => (
-                  <Link key={page.href} href={page.href}>{page.label}</Link>
-                ))}
-              </nav>
-            )}
-          </section>
-        )}
       </div>
     </main>
   );
