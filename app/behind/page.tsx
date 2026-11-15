@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ExhibitionHeader from "@/components/layout/exhibition-header";
 import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
 import BehindGallery from "./_components/behind-gallery";
+import GalleryData from "./_components/gallery-data";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Behind",
@@ -14,7 +16,9 @@ export default function BehindPage() {
       <a className="exhibition-skipLink" href="#behind">본문으로 이동</a>
       <ExhibitionHeader active="behind" />
       <main id="behind" className="pt-[100px] pb-12 [@media(max-width:1000px)]:pt-16 [@media(max-width:600px)]:pt-10">
-        <BehindGallery />
+        <Suspense fallback={<BehindGallery />}>
+          <GalleryData />
+        </Suspense>
       </main>
       <ExhibitionFooter />
     </div>

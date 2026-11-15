@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { ProjectFile } from "@/types/projects";
+import ImagePreview from "@/components/image-preview";
 
 export default function ProjectMedia({ files, title, boothImageUrl }: { files: ProjectFile[]; title: string; boothImageUrl: string | null }) {
   return <section aria-label="프로젝트 미디어" tabIndex={0} className="h-[calc(100svh-100px)] min-h-[500px] min-w-0 overflow-y-auto pt-[100px] pr-6 pb-[100px] [scrollbar-color:#726e678c_#e5e5e5] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:-outline-offset-2 [@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:overflow-visible [@media(max-width:1100px)]:p-0">
+    <ImagePreview selector=".project-previewable-image" />
     <div className="flex min-w-0 flex-col gap-[100px] [@media(max-width:1100px)]:gap-12 [@media(max-width:700px)]:gap-8">
       {files.map((file, index) => file.fileType === "VIDEO"
         ? <div key={file.id} className="aspect-[715/500] w-full bg-[#e8eaed]">
@@ -48,5 +50,5 @@ function ProjectImage({ url, alt, eager }: { url: string; alt: string; eager: bo
       const image = event.currentTarget;
       if (image.naturalWidth && image.naturalHeight) setDimensions({ width: image.naturalWidth, height: image.naturalHeight });
     }}
-    onError={() => setFailed(true)} className="block h-auto w-full" />;
+    onError={() => setFailed(true)} className="project-previewable-image block h-auto w-full" />;
 }

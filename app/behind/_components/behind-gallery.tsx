@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import type { BehindGalleryData, BehindImage } from "@/types/behind";
+import ImagePreview from "@/components/image-preview";
 
 const contentPadding = "px-[100px] [@media(max-width:1200px)]:px-10 [@media(max-width:600px)]:px-6";
 // Preserve the image geometry from the previous viewport-height layout.
-const sectionContent = "flex w-full min-w-0 flex-col [--behind-image-height:max(120px,calc(100svh-324px))] [@media(max-width:1000px)]:[--behind-image-height:max(120px,calc(100svh-304px))] [@media(max-width:600px)]:[--behind-image-height:max(120px,calc(100svh-266px))]";
+const sectionContent = "flex w-full min-w-0 flex-col";
 const mono = "[font-family:var(--font-jetbrains-mono),monospace]";
 const control = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#d9dadd] bg-white/90 text-[#111318] enabled:hover:bg-white disabled:cursor-default disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-[var(--label-off)] focus-visible:outline-offset-2";
 
@@ -16,25 +19,35 @@ function CarouselArrow({ direction, label, onClick, disabled }: { direction: "le
   );
 }
 
-// Layout samples only; replace these slots with the image API response.
-const exhibitionSlots = ["01", "02", "03", "04"];
-const processSlots = [
-  { number: "01", title: "포스터 제작" },
-  { number: "02", title: "제작" },
-  { number: "03", title: "인테리어" },
-  { number: "04", title: "포스터 제작" },
-];
+const loadingGallery: BehindGalleryData = { status: "loading", images: [] };
 
-function ImagePlaceholder({ label, dark = false }: { label: string; dark?: boolean }) {
+function GalleryStatus({ data }: { data: BehindGalleryData }) {
+  const message = data.status === "loading" ? "이미지를 불러오는 중입니다."
+    : data.status === "error" ? "이미지를 불러오지 못했습니다. 잠시 후 다시 방문해 주세요."
+    : "이미지 준비 중입니다.";
   return (
-    <div role="img" aria-label={`${label} 이미지 준비 중`} className={`flex h-full w-full flex-col items-center justify-center gap-3 border border-[#111318]/5 ${dark ? "bg-[#d9dde3]" : "bg-[#e4e6e9]"} text-[#726e67]`}>
-      <span aria-hidden="true" className={`text-xs ${mono}`}>{label}</span>
-      <span className="text-sm">이미지 준비 중</span>
+    <div role="status" className="flex h-full items-center justify-center bg-[#e4e6e9] px-6 text-center text-sm text-[#726e67]">
+      {message}
     </div>
   );
 }
 
-export default function BehindGallery() {
+function GalleryImage({ image, sizes }: { image: BehindImage; sizes: string }) {
+  const [failed, setFailed] = useState(false);
+  const [dimensions, setDimensions] = useState({ width: 1240, height: 537 });
+  return failed ? (
+    <div role="status" className="flex h-full items-center justify-center bg-[#e4e6e9] px-6 text-center text-sm text-[#726e67]">이미지를 불러오지 못했습니다.</div>
+  ) : (
+    <Image src={image.url} alt={image.name} width={dimensions.width} height={dimensions.height} sizes={sizes} draggable={false} className="behind-gallery-image block h-auto w-full object-contain" onLoad={(event) => {
+      const { naturalWidth, naturalHeight } = event.currentTarget;
+      if (naturalWidth > 0 && naturalHeight > 0) setDimensions({ width: naturalWidth, height: naturalHeight });
+    }} onError={() => setFailed(true)} />
+  );
+}
+
+export default function BehindGallery({ exhibition = loadingGallery, process = loadingGallery }: { exhibition?: BehindGalleryData; process?: BehindGalleryData }) {
+  const exhibitionSlots = exhibition.images;
+  const processSlots = process.images;
   const [current, setCurrent] = useState(0);
   const processTrack = useRef<HTMLDivElement>(null);
   const [processEdges, setProcessEdges] = useState({ start: true, end: false });
@@ -57,9 +70,10 @@ export default function BehindGallery() {
       observer.disconnect();
       track.removeEventListener("scroll", updateEdges);
     };
-  }, []);
+  }, [processSlots]);
 
   function moveSlide(direction: number) {
+    if (exhibitionSlots.length === 0) return;
     setCurrent((index) => Math.max(0, Math.min(exhibitionSlots.length - 1, index + direction)));
   }
 
@@ -74,9 +88,10 @@ export default function BehindGallery() {
 
   return (
     <>
+      <ImagePreview selector=".behind-gallery-image" />
       <section aria-labelledby="exhibition-view-title">
         <div className={`${sectionContent} ${contentPadding}`}>
-          <div className="mb-[38px] flex h-[54px] shrink-0 items-center justify-between gap-4 [@media(max-width:600px)]:mb-6 [@media(max-width:600px)]:h-10">
+          <div className="mb-9 flex h-[54px] shrink-0 items-center justify-between gap-4 [@media(max-width:600px)]:mb-9 [@media(max-width:600px)]:h-10">
             <h1 id="exhibition-view-title" className="text-4xl leading-[54px] font-bold tracking-[-0.32px] [@media(max-width:600px)]:text-[28px] [@media(max-width:600px)]:leading-10">전시회 전경</h1>
             <p className={`pb-1 text-xs leading-5 text-[#8e8d92] ${mono}`}>EXHIBITION VIEW</p>
           </div>
@@ -100,32 +115,35 @@ export default function BehindGallery() {
               event.preventDefault();
               moveSlide(event.key === "ArrowRight" ? 1 : -1);
             }}
-            className="relative h-[var(--behind-image-height)] w-full touch-pan-y overflow-hidden focus-visible:outline-2 focus-visible:outline-[var(--label-off)]">
+            className="relative aspect-[1240/537] w-full touch-pan-y overflow-hidden focus-visible:outline-2 focus-visible:outline-[var(--label-off)]">
             <div className="flex h-full select-none transition-transform duration-700 ease-in-out motion-reduce:transition-none" style={{ transform: `translateX(-${current * 100}%)` }}>
               {exhibitionSlots.map((slot, index) => (
-                <div key={slot} className="h-full w-full shrink-0" aria-hidden={index !== current}>
-                  <ImagePlaceholder label={`EXHIBITION VIEW / ${slot}`} dark={index % 2 === 1} />
+                <div key={slot.id} className="relative h-full w-full shrink-0" aria-hidden={index !== current}>
+                  <GalleryImage image={slot} sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1200px) calc(100vw - 80px), calc(100vw - 200px)" />
                 </div>
               ))}
             </div>
-            <CarouselArrow direction="left" label="이전 전시회 전경" disabled={current === 0} onClick={() => moveSlide(-1)} />
-            <CarouselArrow direction="right" label="다음 전시회 전경" disabled={current === exhibitionSlots.length - 1} onClick={() => moveSlide(1)} />
+            {exhibitionSlots.length === 0 && <div className="absolute inset-0"><GalleryStatus data={exhibition} /></div>}
+            {exhibitionSlots.length > 1 && <>
+              <CarouselArrow direction="left" label="이전 전시회 전경" disabled={current === 0} onClick={() => moveSlide(-1)} />
+              <CarouselArrow direction="right" label="다음 전시회 전경" disabled={current === exhibitionSlots.length - 1} onClick={() => moveSlide(1)} />
+            </>}
           </div>
-          <div className={`mt-[34px] flex min-h-[22px] items-center justify-between gap-4 text-xs leading-5 text-[#8e8d92] ${mono} [@media(max-width:600px)]:mt-4 [@media(max-width:600px)]:flex-wrap`}>
+          <div className={`mt-8 flex min-h-[22px] items-center justify-between gap-4 text-xs leading-5 text-[#8e8d92] ${mono} [@media(max-width:600px)]:flex-wrap`}>
             <p>{"c:\\> deploy 19th Graduation Exhibition"}</p>
             <div className="flex items-center">
-              <span aria-live="polite" aria-atomic="true" className="mr-2 tabular-nums">{exhibitionSlots[current]} / 04</span>
+              {exhibitionSlots.length > 0 && <span aria-live="polite" aria-atomic="true" className="mr-2 tabular-nums">{String(current + 1).padStart(2, "0")} / {String(exhibitionSlots.length).padStart(2, "0")}</span>}
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="process-title" className="mt-[100px] [@media(max-width:1000px)]:mt-20 [@media(max-width:600px)]:mt-16">
+      <section aria-labelledby="process-title" className="mt-[100px]">
         <div className={`${sectionContent} ${contentPadding}`}>
-          <div className="mb-11 flex h-[54px] shrink-0 items-center justify-between gap-4 [@media(max-width:600px)]:mb-6 [@media(max-width:600px)]:h-10">
+          <div className="mb-11 flex h-[54px] shrink-0 items-center justify-between gap-4 [@media(max-width:600px)]:mb-11 [@media(max-width:600px)]:h-10">
             <h2 id="process-title" className="text-4xl leading-[54px] font-bold tracking-[-0.32px] [@media(max-width:600px)]:text-[28px] [@media(max-width:600px)]:leading-10">제작과정</h2>
           </div>
-          <div className="relative h-[calc(var(--behind-image-height)+82px)]">
+          <div className="relative">
           <div id="process-gallery" ref={processTrack} role="region" aria-roledescription="캐러셀" aria-label="제작과정" tabIndex={0}
             onPointerDown={(event) => {
               if (!event.isPrimary || event.button !== 0) return;
@@ -151,22 +169,23 @@ export default function BehindGallery() {
             className="h-full touch-pan-y cursor-grab overflow-hidden select-none active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--label-off)]">
             <ul className="flex h-full gap-9 [@media(max-width:600px)]:gap-6">
               {processSlots.map((slot, index) => (
-                <li key={slot.number} className="flex h-full min-w-0 basis-[calc((100%-72px)/3)] shrink-0 flex-col [@media(max-width:600px)]:basis-[80%]">
-                  <div className="min-h-0 flex-1">
-                    <ImagePlaceholder label={`PROCESS / ${slot.number}`} dark={index % 2 === 1} />
+                <li key={slot.id} className="flex min-w-0 basis-[calc((100%-72px)/3)] shrink-0 flex-col [@media(max-width:600px)]:basis-[80%]">
+                  <div>
+                    <GalleryImage image={slot} sizes="(max-width: 600px) 80vw, 33vw" />
                   </div>
                   <div className="h-[82px] shrink-0 pt-6">
-                    <p className="text-base leading-5 text-[#8e8d92]">{slot.number}</p>
-                    <h3 className="mt-2 text-lg leading-[30px] font-semibold text-[#7f7f7f]">{slot.title}</h3>
+                    <p className="text-base leading-5 text-[#8e8d92]">{String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-2 truncate text-lg leading-[30px] font-semibold text-[#7f7f7f]" title={slot.name}>{slot.name}</h3>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 top-0 bottom-[82px] [&>button]:pointer-events-auto">
+          {processSlots.length === 0 && <div className="absolute inset-x-0 top-0 bottom-[82px]"><GalleryStatus data={process} /></div>}
+          {processSlots.length > 1 && <div className="pointer-events-none absolute inset-0 [&>button]:pointer-events-auto">
             <CarouselArrow direction="left" label="이전 제작과정" disabled={processEdges.start} onClick={() => moveProcess(-1)} />
             <CarouselArrow direction="right" label="다음 제작과정" disabled={processEdges.end} onClick={() => moveProcess(1)} />
-          </div>
+          </div>}
           </div>
         </div>
       </section>
