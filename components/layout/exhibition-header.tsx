@@ -11,10 +11,10 @@ const menuItems = [
   { label: "About", href: "/about", key: "about" },
   { label: "Designers", href: "/designers", key: "designers" },
   { label: "Projects", href: "/projects", key: "projects" },
-  { label: "Behind" },
+  { label: "Behind", href: "/behind", key: "behind" },
 ];
 
-export default function ExhibitionHeader({ active }: { active?: "about" | "designers" | "projects" }) {
+export default function ExhibitionHeader({ active }: { active?: "about" | "designers" | "projects" | "behind" }) {
   const [open, setOpen] = useState(false);
   const [guestbookOpen, setGuestbookOpen] = useState(false);
   const [guestbookMinimized, setGuestbookMinimized] = useState(false);
