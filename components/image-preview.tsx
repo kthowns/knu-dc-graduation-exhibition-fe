@@ -32,6 +32,15 @@ export default function ImagePreview({ selector }: { selector: string }) {
       setSelected({ src: image.currentSrc || image.src, alt: image.alt });
     }
     function onClick(event: MouseEvent) {
+      const openDialog = dialog.current;
+      if (openDialog?.open) {
+        const previewImage = openDialog.querySelector("img");
+        const bounds = previewImage?.getBoundingClientRect();
+        const clickedPreview = bounds && event.clientX >= bounds.left && event.clientX <= bounds.right &&
+          event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+        if (!clickedPreview) setSelected(null);
+        return;
+      }
       const target = event.target;
       const eventImage = target instanceof HTMLImageElement ? target : null;
       const pointImage = document.elementFromPoint(event.clientX, event.clientY);
@@ -52,10 +61,10 @@ export default function ImagePreview({ selector }: { selector: string }) {
       event.preventDefault();
       open(image);
     }
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       document.removeEventListener("keydown", onKeyDown);
       observer.disconnect();
       for (const [image, { tabIndex, role, label }] of images) {
