@@ -22,8 +22,9 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "DC Exhibition Intro",
-  description: "Intro folder transition screen",
+  metadataBase: new URL("https://kjdc2026.com"),
+  title: "KJDC 19th Graduation Exhibition",
+  description: "제19회 국립공주대학교 디자인컨버전스학과 졸업전시회. 2026년 11월 12일부터 18일까지.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

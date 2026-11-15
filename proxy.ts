@@ -22,10 +22,12 @@ export function proxy(request: NextRequest) {
   const destination = request.nextUrl.clone();
   destination.pathname = "/maintenance";
   destination.search = "";
-  return NextResponse.rewrite(destination);
+  const response = NextResponse.rewrite(destination);
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
 }
 
 export const config = {
   // 정적 리소스와 헬스 체크는 페이지 공개 여부와 관계없이 제공한다.
-  matcher: ["/((?!_next/|images/|videos/|fonts/|favicon.ico$|api/health$).*)"],
+  matcher: ["/((?!_next/|images/|videos/|fonts/|favicon.ico$|robots.txt$|sitemap.xml$|api/health$).*)"],
 };
