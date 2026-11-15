@@ -28,6 +28,20 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // 정적 리소스와 헬스 체크는 페이지 공개 여부와 관계없이 제공한다.
-  matcher: ["/((?!_next/|images/|videos/|fonts/|favicon.ico$|robots.txt$|sitemap.xml$|api/health$).*)"],
+  // 실제 앱 경로에만 유지보수 프록시를 적용한다. 나머지는 Next.js가 404로 처리한다.
+  matcher: [
+    "/home",
+    "/about",
+    "/welcome",
+    "/behind",
+    "/designers",
+    "/designers/:designerId",
+    "/projects",
+    "/projects/:projectId",
+    "/maintenance",
+    "/designers-data",
+    "/projects-data",
+    "/project-tags-data",
+    "/guestbooks-data",
+  ],
 };
