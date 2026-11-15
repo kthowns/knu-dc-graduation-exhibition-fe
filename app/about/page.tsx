@@ -8,6 +8,7 @@ import { ExhibitionFooter } from "@/components/layout/exhibition-footer";
 import SectionNavigation from "./_components/section-navigation";
 import SectionScroll from "./_components/section-scroll";
 import CampusMap from "./_components/campus-map";
+import IdentityVideo from "./_components/identity-video";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function AboutPage() {
         <section className="about-section about-introduction" id="introduction" aria-labelledby="about-title">
           <div className="about-container about-introduction-grid">
             <div className="relative flex aspect-[715/446] w-full min-w-0 items-center [@media(max-width:600px)]:ml-[calc((100%-100vw)/2)] [@media(max-width:600px)]:aspect-auto [@media(max-width:600px)]:w-screen">
-              <iframe src="https://www.youtube.com/embed/fCtwNmhH1P4?autoplay=1&playsinline=1&loop=1&playlist=fCtwNmhH1P4" title="졸업전시회 아이덴티티 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="aspect-video w-full border-0" />
+              <IdentityVideo />
             </div>
             <div className="about-introduction-copy">
               <h1 id="about-title">{"c:\\> deploy"}</h1>
