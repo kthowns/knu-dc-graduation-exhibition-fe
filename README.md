@@ -111,25 +111,6 @@ node scripts/run-local.mjs
 | 변수 | 기본값 | 용도 |
 | --- | --- | --- |
 | `API_BASE_URL` | 설정 필요 | 서버 전용 백엔드 주소 · `/api/v1` 제외 |
-| `MAINTENANCE_MODE` | `false` | 준비 중 모드 활성화 |
-| `MAINTENANCE_OPEN_PATHS` | 빈 값 | 준비 중 모드에서 공개할 경로 |
-
-- 전체 페이지 공개: `MAINTENANCE_MODE=false`
-- 스플래시만 공개: 아래 설정 사용
-
-```dotenv
-MAINTENANCE_MODE=true
-MAINTENANCE_OPEN_PATHS=
-```
-
-- 일부 페이지 공개: `MAINTENANCE_OPEN_PATHS=/home,/about`
-- 목록만 공개: `/designers` 추가
-- 상세 경로 공개: `/designers/*` 추가
-- 일반 진입: 홈 공개 시 애니메이션 후 홈 이동, 비공개 시 준비 중 문구 표시
-- 비공개 경로 진입: 요청 URL 유지 · 애니메이션 없이 준비 중 안내만 표시
-- 설정 반영: 컨테이너 재생성 필요 · 이미지 재빌드 불필요
-- 운영 설정 원본: GitHub Repository secret `ENV_FILE`
-- 서버 `.env` 직접 수정 시: 다음 배포의 덮어쓰기 방지를 위해 `ENV_FILE`도 함께 수정
 
 ## 운영 배포
 
