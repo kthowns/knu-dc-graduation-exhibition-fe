@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import GoogleAnalytics from "@/components/google-analytics";
 import { JetBrains_Mono, Orbitron } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -32,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${orbitron.variable} ${jetBrainsMono.variable} ${pretendard.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Suspense fallback={null}><GoogleAnalytics /></Suspense>
+      </body>
     </html>
   );
 }
