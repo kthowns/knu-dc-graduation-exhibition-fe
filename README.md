@@ -111,6 +111,10 @@ node scripts/run-local.mjs
 | 변수 | 기본값 | 용도 |
 | --- | --- | --- |
 | `API_BASE_URL` | 설정 필요 | 서버 전용 백엔드 주소 · `/api/v1` 제외 |
+| `GA4_MEASUREMENT_ID` | 빈 값 | GA4 측정 ID (`G-XXXXXXXXXX`) · 운영 모드에서만 수집 |
+
+- GA4 설정: 운영 `ENV_FILE`에 `GA4_MEASUREMENT_ID=G-XXXXXXXXXX` 추가 후 컨테이너 재생성. 이미지 재빌드 없이 적용된다.
+- GA4 웹 스트림의 향상된 측정에서 브라우저 방문 기록 변경에 따른 페이지 조회를 활성화한다. 별도 수동 페이지 조회 이벤트는 보내지 않는다.
 
 ## 운영 배포
 
