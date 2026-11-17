@@ -6,6 +6,10 @@ export async function runGuestbookCommand(input: string, currentPath = guestbook
   const [command, ...args] = input.trim().split(/\s+/);
   if (!command) return { output: "" };
 
+  if (command === "/home/brick" || (command === "./brick" && currentPath === "/home")) {
+    return { output: "brick 실행", openGame: true };
+  }
+
   const implementation = commandRegistry.get(command);
   if (!implementation) {
     return { output: `bash: ${command}: command not found\n사용 가능한 명령어는 help로 확인하세요.`, error: true };

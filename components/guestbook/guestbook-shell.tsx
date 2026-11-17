@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { completeGuestbookCommand, formatGuestbookPath, guestbookHomePath, GuestbookTerminal, type TerminalResult } from "@/lib/guestbook";
 import GuestbookCommandActions from "./guestbook-command-actions";
+
+const BreakGame = dynamic(() => import("./break-game"));
 
 export default function GuestbookShell({ minimized, onMinimize, onRestore, onClose }: {
   minimized: boolean;
@@ -22,6 +25,7 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
   const [session] = useState(() => new GuestbookTerminal());
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
   const submitting = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const terminal = useRef<HTMLDivElement>(null);
@@ -63,7 +67,8 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
         : entry));
       if (result.nextPath !== undefined) setCurrentPath(result.nextPath);
       setConfirming(session.awaitingConfirmation);
-      requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+      if (result.openGame) setGameOpen(true);
+      else requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
       return result;
     } finally {
       submitting.current = false;
@@ -124,6 +129,10 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
         </div>
       </section>
     </dialog>
+    {gameOpen && <BreakGame onClose={() => {
+      setGameOpen(false);
+      requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+    }} />}
     {minimized && <button ref={restoreButton} type="button" onClick={onRestore} aria-label="최소화된 방명록 창 복원" className="fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9dde3] bg-white px-4 py-3 text-sm text-[#111318] shadow-lg [font-family:var(--font-jetbrains-mono),monospace] hover:bg-[#f3f4f6] focus-visible:outline-2 focus-visible:outline-[#ff483c] sm:right-8">
       <Image src="/images/guestbook/terminal.svg" width={24} height={24} alt="" aria-hidden="true" />
       terminal
