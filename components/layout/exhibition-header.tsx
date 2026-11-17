@@ -72,7 +72,7 @@ export default function ExhibitionHeader({ active }: { active?: "about" | "desig
           })}
         </nav>
         <div className="ml-auto flex items-center gap-2 [@media(max-width:1000px)]:mt-6 [@media(max-width:1000px)]:ml-0">
-          <button ref={terminalButton} className="inline-flex min-h-16 cursor-pointer flex-row items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace] hover:border-[var(--label-off)] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:text-[var(--label-off)]" type="button" aria-label="terminal 열기" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
+          <button ref={terminalButton} className="inline-flex min-h-16 cursor-pointer flex-row items-center justify-center gap-1 rounded border border-transparent bg-transparent px-3 py-2 text-xs leading-4 text-[var(--foreground)] [font-family:var(--font-jetbrains-mono),monospace] hover:border-[var(--label-off)] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:text-[var(--label-off)]" type="button" aria-label="Guest Book 열기" aria-haspopup="dialog" onClick={() => { setOpen(false); setGuestbookMinimized(false); setGuestbookOpen(true); }}>
             <Image src="/images/guestbook/terminal.svg" width={30} height={30} alt="" aria-hidden="true" />
             <span>Guest Book</span>
           </button>
