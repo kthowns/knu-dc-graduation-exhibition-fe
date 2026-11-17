@@ -14,6 +14,7 @@ export async function getProfessors(): Promise<Professor[]> {
       id: professor.id,
       name: professor.name,
       priority: professor.priority,
+      profileImageUrl: professor.profileImageUrl,
       campus: professor.campus,
       labAddress: professor.labAddress,
       majors: [professor.primaryMajor, professor.secondaryMajor].filter(Boolean).join(", "),

@@ -6,6 +6,7 @@ export type ProfessorDto = {
   id: string;
   name: string;
   priority: number;
+  profileImageUrl?: string | null;
   campus: string;
   labAddress: string;
   primaryMajor: string | null;

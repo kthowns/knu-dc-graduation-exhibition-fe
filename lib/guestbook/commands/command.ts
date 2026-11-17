@@ -4,6 +4,7 @@ export type TerminalResult = {
   output: string;
   error?: boolean;
   nextPath?: string;
+  openGame?: boolean;
   confirmation?: TerminalConfirmation;
 };
 
