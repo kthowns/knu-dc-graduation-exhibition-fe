@@ -22,3 +22,5 @@ jobs:
       - run: npm run lint
       # next build includes TypeScript checks.
       - run: npm run build
+        env:
+          CDN_URL: https://cdn.example.com
