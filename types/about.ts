@@ -2,7 +2,7 @@ export type Professor = {
   id: string;
   name: string;
   priority: number;
-  profileImageUrl?: string | null;
+  profileImageUrl: string | null;
   campus: string;
   labAddress: string;
   majors: string;

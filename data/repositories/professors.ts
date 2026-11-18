@@ -1,6 +1,15 @@
 import "server-only";
 import { fetchProfessorPage } from "@/data/datasources/professors";
 import type { Professor } from "@/types/about";
+import { resolveApiImageUrl } from "@/data/resolve-api-image-url";
+
+function resolvePortrait(value: string | null | undefined) {
+  try {
+    return resolveApiImageUrl(value);
+  } catch {
+    return null;
+  }
+}
 
 export async function getProfessors(): Promise<Professor[]> {
   const professors: Professor[] = [];
@@ -14,7 +23,7 @@ export async function getProfessors(): Promise<Professor[]> {
       id: professor.id,
       name: professor.name,
       priority: professor.priority,
-      profileImageUrl: professor.profileImageUrl,
+      profileImageUrl: resolvePortrait(professor.profileImageUrl),
       campus: professor.campus,
       labAddress: professor.labAddress,
       majors: [professor.primaryMajor, professor.secondaryMajor].filter(Boolean).join(", "),

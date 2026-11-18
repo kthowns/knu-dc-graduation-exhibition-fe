@@ -1,5 +1,5 @@
 import "server-only";
-import { getApiBaseUrl } from "@/data/http/client";
+import { resolveApiImageUrl } from "@/data/resolve-api-image-url";
 import { fetchCommonImagePage } from "@/data/datasources/common-images";
 import type { BehindImage, CommonImageType } from "@/types/behind";
 
@@ -17,9 +17,9 @@ export async function getCommonImages(type: CommonImageType): Promise<BehindImag
           !Number.isSafeInteger(image.priority)) {
         throw new Error("Invalid common image");
       }
-      const url = new URL(image.url, `${getApiBaseUrl()}/`);
-      if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Invalid common image URL");
-      images.push({ id: image.id, name: image.name, url: url.href, type, priority: image.priority });
+      const url = resolveApiImageUrl(image.url);
+      if (!url) throw new Error("Missing common image URL");
+      images.push({ id: image.id, name: image.name, url, type, priority: image.priority });
     }
     if (!result.hasNext) break;
     if (result.content.length === 0) throw new Error("Empty common images page with hasNext=true");

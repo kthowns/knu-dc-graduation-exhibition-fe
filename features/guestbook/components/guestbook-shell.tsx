@@ -4,10 +4,10 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { completeGuestbookCommand, formatGuestbookPath, guestbookHomePath, GuestbookTerminal, type TerminalResult } from "@/lib/guestbook";
+import { completeGuestbookCommand, formatGuestbookPath, guestbookHomePath, GuestbookTerminal, type TerminalResult } from "@/features/guestbook";
 import GuestbookCommandActions from "./guestbook-command-actions";
 
-const BreakGame = dynamic(() => import("./break-game"));
+const BrickGame = dynamic(() => import("./brick-game"));
 
 export default function GuestbookShell({ minimized, onMinimize, onRestore, onClose }: {
   minimized: boolean;
@@ -129,7 +129,7 @@ export default function GuestbookShell({ minimized, onMinimize, onRestore, onClo
         </div>
       </section>
     </dialog>
-    {gameOpen && <BreakGame onClose={() => {
+    {gameOpen && <BrickGame onClose={() => {
       setGameOpen(false);
       requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
     }} />}

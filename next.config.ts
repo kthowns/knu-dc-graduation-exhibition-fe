@@ -6,6 +6,16 @@ const localDevHosts = Object.values(networkInterfaces()).flatMap(interfaces =>
 );
 
 const apiBaseUrl = process.env.API_BASE_URL?.trim();
+const cdnBaseUrl = process.env.CDN_URL?.trim();
+const cdnPattern = cdnBaseUrl ? new URL(cdnBaseUrl) : null;
+if (cdnPattern) {
+  if (!["https:", "http:"].includes(cdnPattern.protocol) ||
+      cdnPattern.username || cdnPattern.password || cdnPattern.search || cdnPattern.hash ||
+      cdnPattern.hostname.includes("*") || cdnPattern.pathname.includes("*")) {
+    throw new Error("CDN_URL must be an HTTP(S) base URL without credentials, query, fragment or wildcards");
+  }
+  cdnPattern.pathname = `${cdnPattern.pathname.replace(/\/+$/, "")}/**`;
+}
 const localApiUrl = (() => {
   if (process.env.NODE_ENV !== "development" || !apiBaseUrl) return null;
   try {
@@ -24,6 +34,7 @@ const nextConfig: NextConfig = {
   images: {
     dangerouslyAllowLocalIP: localApiUrl !== null,
     remotePatterns: [
+      ...(cdnPattern ? [cdnPattern] : []),
       ...(localApiUrl ? [{
         protocol: localApiUrl.protocol.slice(0, -1) as "http" | "https",
         hostname: localApiUrl.hostname,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listGuestbooks, type GuestbookEntry } from "@/lib/guestbook/api/guestbook";
+import { listGuestbooks, type GuestbookEntry } from "@/features/guestbook/api/guestbook";
 import type { PageResponse } from "@/types/api";
 
 export default function GuestbookEntryList({ onClose }: { onClose: () => void }) {

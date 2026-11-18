@@ -1,5 +1,5 @@
 import { getApiBaseUrl } from "@/data/http/client";
-import { validateGuestbookDraft } from "@/lib/guestbook/api/guestbook";
+import { validateGuestbookDraft } from "@/features/guestbook/api/guestbook";
 
 function errorResponse(message: string, status: number) {
   return Response.json({ message }, { status, headers: { "Cache-Control": "no-store" } });

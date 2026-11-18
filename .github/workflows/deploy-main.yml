@@ -38,11 +38,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Read image CDN URL
+        id: cdn
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+          node -e 'const { parseEnv } = require("node:util"); const url = parseEnv(process.env.ENV_FILE).CDN_URL?.trim() ?? ""; if (/[\r\n]/.test(url)) throw new Error("Invalid CDN_URL"); console.log("url=" + url)' >> "$GITHUB_OUTPUT"
+
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
+          build-args: |
+            CDN_URL=${{ steps.cdn.outputs.url }}
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}/${{ secrets.IMAGE_NAME }}:latest
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
