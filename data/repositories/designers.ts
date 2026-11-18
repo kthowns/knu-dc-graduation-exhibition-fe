@@ -1,7 +1,8 @@
 import type { PageResponse } from "@/types/api";
 import "server-only";
 import { cache } from "react";
-import { ApiError, getApiBaseUrl } from "@/data/http/client";
+import { ApiError } from "@/data/http/client";
+import { resolveApiImageUrl } from "@/data/resolve-api-image-url";
 import {
   fetchDesignerDetail,
   fetchDesignerPage,
@@ -11,13 +12,7 @@ import {
 import type { Designer, DesignerProfile } from "@/types/designers";
 
 function resolveImageUrl(url: string | null | undefined) {
-  const value = url?.trim();
-  if (!value) return undefined;
-  const resolved = new URL(value, `${getApiBaseUrl()}/`);
-  if (resolved.protocol !== "https:" && resolved.protocol !== "http:") {
-    throw new Error("Invalid image URL protocol");
-  }
-  return resolved.href;
+  return resolveApiImageUrl(url) ?? undefined;
 }
 
 export async function getDesignerPage(

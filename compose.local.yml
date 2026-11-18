@@ -8,6 +8,8 @@ services:
       context: .
       dockerfile: Dockerfile
       target: runner
+      args:
+        CDN_URL: ${CDN_URL:-}
     pull_policy: build
     init: true
     restart: unless-stopped

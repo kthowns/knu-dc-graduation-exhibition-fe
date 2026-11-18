@@ -10,7 +10,10 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 
 function fixture(fetch) {
   const modules = new Map();
-  const context = vm.createContext({ fetch, URL, AbortSignal, process: { env: { API_BASE_URL: "https://backend.test" } } });
+  const context = vm.createContext({
+    fetch, URL, AbortSignal,
+    process: { env: { API_BASE_URL: "https://backend.test", CDN_URL: "https://cdn.test" } },
+  });
   function load(relative) {
     const file = path.resolve(root, relative);
     if (modules.has(file)) return modules.get(file);
@@ -43,7 +46,7 @@ test("fetches every page for the selected type, preserves priority order and res
     "https://backend.test/api/v1/common-images/exhibition-view?page=1&size=100",
   ]);
   assert.equal(images.map(item => item.id).join(","), "first,second");
-  assert.equal(images[0].url, "https://backend.test/api/images/first.jpg");
+  assert.equal(images[0].url, "https://cdn.test/api/images/first.jpg");
 });
 
 test("making-process uses its own endpoint and accepts an empty page", async () => {

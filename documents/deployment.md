@@ -73,8 +73,9 @@ GHCR 게시에는 기본 `GITHUB_TOKEN`과 워크플로의 `packages: write` 권
 - 검색·전공 필터·이름순 정렬은 API의 `keyword`, `majorType`, `sort`를 사용한다. 조건 변경 시 첫 페이지부터 다시 조회한다.
 - 브라우저의 후속 조회는 `/designers-data`를 거치며 백엔드 주소는 서버 환경변수에서 읽는다. 백엔드 API의 `/api/` 경로와 충돌하지 않으며, 추가 조회 실패 시 기존 목록을 유지하고 재시도할 수 있다.
 - 목록의 `BLACK` 아이콘을 기본으로, `HOVERED`를 hover·키보드 focus 시 사용한다. 누락·로딩 실패 시 기본 이미지 또는 placeholder로 대체한다.
-- 이미지의 절대 URL은 그대로 사용하고, `/api/images/...` 같은 상대 경로는 `API_BASE_URL`을 기준으로 절대 URL로 해석하여 `next/image`에 전달한다. 별도 이미지 전달 Route Handler는 사용하지 않는다.
-- 허용 주소는 `next.config.ts`의 `images.remotePatterns`에서 관리한다. 현재 `https://kjdc2026.com/api/images/**`를 허용한다. S3·R2 등으로 이전하면 새 이미지 도메인·경로를 추가하고 재빌드한다.
+- `.env`의 `CDN_URL`은 필수다. API 이미지 URL의 경로를 파일 키로 사용해 `{CDN_URL}/{file_key}`를 만든다. 값이 없으면 Next 개발 서버 시작과 빌드가 실패한다.
+- `CDN_PREPROCESS_URL=true`면 파일 키에서 `/api/images`를 한 번 제거한다. 기본값인 `false`에서는 전처리를 건너뛴다.
+- Next 이미지 최적화 허용 목록에 `CDN_URL`의 호스트와 경로를 등록한다. 운영 빌드는 `ENV_FILE`, 로컬 Docker 빌드는 `.env`에서 이 값을 받는다. CDN 주소가 바뀌면 이미지를 재빌드한다.
 - API 호출용 `API_BASE_URL`은 기존처럼 실행 시 `.env`로 주입한다. Dockerfile과 배포 워크플로에는 빌드용 API_BASE_URL을 추가하지 않는다.
 - 최적화 이미지는 `next/image` 서버 캐시를 재사용하고 브라우저는 해당 응답의 캐시 헤더를 따른다. 같은 URL의 파일만 덮어쓰면 이전 이미지가 남을 수 있으므로 이미지 교체 시 새 파일명을 사용한다.
 - 디자이너 상세는 `/api/v1/designers/{designerId}` 응답의 프로필·연락처·아이콘·프로젝트를 서버에서 조회한다. 프로젝트 목록을 별도로 반복 조회하지 않는다.

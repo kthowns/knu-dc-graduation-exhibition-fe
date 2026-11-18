@@ -28,7 +28,7 @@ function fixture(fetch) {
     });
     return exports;
   }
-  const { GuestbookTerminal } = load("lib/guestbook/terminal/guestbook-terminal.ts");
+  const { GuestbookTerminal } = load("features/guestbook/terminal/guestbook-terminal.ts");
   return { terminal: new GuestbookTerminal(), load };
 }
 
@@ -43,15 +43,15 @@ test("directory commands navigate absolute, relative and home paths", async () =
   assert.equal((await terminal.execute("cd", "/")).nextPath, "/guest");
   assert.equal((await terminal.execute("cd /missing")).error, true);
   assert.equal((await terminal.execute("ls -x")).error, true);
-  const { completeGuestbookCommand: complete } = load("lib/guestbook/terminal/terminal.ts");
+  const { completeGuestbookCommand: complete } = load("features/guestbook/terminal/terminal.ts");
   assert.equal(complete("cd /g", 5).input, "cd /guest/");
 });
 
 test("virtual directories distinguish files, hidden entries and child directories", () => {
   const { load } = fixture(() => assert.fail("Unexpected HTTP request"));
-  const { VirtualFile } = load("lib/guestbook/filesystem/virtual-file.ts");
-  const { VirtualDirectory } = load("lib/guestbook/filesystem/virtual-directory.ts");
-  const { VirtualFileSystem } = load("lib/guestbook/filesystem/virtual-filesystem.ts");
+  const { VirtualFile } = load("features/guestbook/filesystem/virtual-file.ts");
+  const { VirtualDirectory } = load("features/guestbook/filesystem/virtual-directory.ts");
+  const { VirtualFileSystem } = load("features/guestbook/filesystem/virtual-filesystem.ts");
   const file = new VirtualFile("message.txt", "hello");
   const directory = new VirtualDirectory("guest", [file, new VirtualFile(".hidden", "hidden"), new VirtualDirectory("notes")]);
   const filesystem = new VirtualFileSystem(new VirtualDirectory("", [directory]), "/guest");
@@ -177,7 +177,7 @@ test("new commands appear in help and completion", async () => {
   const help = await terminal.execute("help");
   assert.match(help.output, /gbls/);
   assert.match(help.output, /gbwr/);
-  const { completeGuestbookCommand: complete } = load("lib/guestbook/terminal/terminal.ts");
+  const { completeGuestbookCommand: complete } = load("features/guestbook/terminal/terminal.ts");
   assert.equal(complete("gbw", 3).input, "gbwr ");
   assert.equal(complete("gbwr -", 6).input, "gbwr -a");
   assert.match((await terminal.execute("help gbwr")).output, /anonymous/);
@@ -189,7 +189,7 @@ test("route validates inputs and forwards only the supported request fields", as
     calls.push({ url, options });
     return success({ id: "created" }, options.method === "POST" ? 201 : 200);
   });
-  const route = load("app/guestbooks-data/route.ts");
+  const route = load("app/(data)/guestbooks-data/route.ts");
   assert.equal((await route.GET(new Request("https://frontend.test/guestbooks-data?page=-1"))).status, 400);
   for (const body of ["{", "{}", '{"authorName":1,"content":"hello"}', JSON.stringify({ authorName: "anonymous", content: "x".repeat(101) })]) {
     assert.equal((await route.POST(new Request("https://frontend.test/guestbooks-data", { method: "POST", body }))).status, 400);
@@ -210,14 +210,14 @@ test("route preserves backend ErrorResponse and HTTP status for all failures", a
   });
   for (const status of [400, 403, 404, 409, 500]) {
     const error = { errorCode: "TEST_ERROR", message: `서버 오류 ${status}`, errors: { content: "상세 오류" } };
-    const route = fixture(async () => Response.json(error, { status })).load("app/guestbooks-data/route.ts");
+    const route = fixture(async () => Response.json(error, { status })).load("app/(data)/guestbooks-data/route.ts");
     const response = await route.POST(request());
     assert.equal(response.status, status);
     assert.deepEqual(await response.json(), error);
     const terminal = fixture(async () => Response.json(error, { status })).terminal;
     assert.equal((await terminal.execute("gbls")).output, `(${status}) [${error.errorCode}] ${error.message}`);
   }
-  const offline = fixture(async () => { throw new Error("offline"); }).load("app/guestbooks-data/route.ts");
+  const offline = fixture(async () => { throw new Error("offline"); }).load("app/(data)/guestbooks-data/route.ts");
   assert.equal((await offline.POST(request())).status, 502);
 });
 

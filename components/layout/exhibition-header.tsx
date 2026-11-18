@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./exhibition-header.css";
 import { resetCurrentDirectory } from "@/lib/use-directory-navigation-key";
-import GuestbookShell from "@/components/guestbook/guestbook-shell";
+import GuestbookShell from "@/features/guestbook/components/guestbook-shell";
 
 const menuItems = [
   { label: "About", href: "/about", key: "about" },

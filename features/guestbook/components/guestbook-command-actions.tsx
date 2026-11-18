@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { validateGuestbookDraft } from "@/lib/guestbook/api/guestbook";
-import type { TerminalResult } from "@/lib/guestbook";
+import { validateGuestbookDraft } from "@/features/guestbook/api/guestbook";
+import type { TerminalResult } from "@/features/guestbook";
 import GuestbookEntryList from "./guestbook-entry-list";
 
 const buttonClassName = "min-h-10 cursor-pointer rounded border border-[#d9dde3] bg-white px-3 py-2 text-sm text-[#25282d] hover:border-[var(--label-off)] hover:bg-[#ff483c1a] hover:text-[var(--label-off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--label-off)] disabled:cursor-wait disabled:opacity-50";

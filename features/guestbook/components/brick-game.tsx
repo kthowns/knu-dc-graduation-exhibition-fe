@@ -2,9 +2,9 @@
 
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { loadBreakGameStages } from "./break-game-data";
+import { loadBrickGameStages } from "../brick-game-data";
 
-type Stage = Awaited<ReturnType<typeof loadBreakGameStages>>[number];
+type Stage = Awaited<ReturnType<typeof loadBrickGameStages>>[number];
 const width = 480;
 const height = 320;
 const paddleY = 290;
@@ -16,7 +16,7 @@ const feedbackRadius = 6;
 const professorSize = 68 * 0.7;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export default function BreakGame({ onClose }: { onClose: () => void }) {
+export default function BrickGame({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [stages, setStages] = useState<Stage[]>();
   const [failed, setFailed] = useState(false);
@@ -30,19 +30,19 @@ export default function BreakGame({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     let active = true;
-    loadBreakGameStages().then(
+    loadBrickGameStages().then(
       (result) => { if (active) setStages(result); },
       () => { if (active) setFailed(true); },
     );
     return () => { active = false; };
   }, [attempt]);
 
-  return <dialog ref={dialog} aria-labelledby="break-game-title" onCancel={(event) => {
+  return <dialog ref={dialog} aria-labelledby="brick-game-title" onCancel={(event) => {
     event.preventDefault();
     onClose();
   }} className="fixed inset-0 m-auto box-border h-[min(800px,calc(100dvh-16px))] max-h-none w-[calc(100%-16px)] max-w-[1080px] overflow-auto rounded-xl border border-white/20 bg-[#17191f] p-3 text-white shadow-2xl backdrop:bg-black/65 open:flex open:flex-col sm:p-6">
     <header className="mb-4 flex items-center justify-between gap-4">
-      <h2 id="break-game-title" className="text-lg font-bold">brick</h2>
+      <h2 id="brick-game-title" className="text-lg font-bold">brick</h2>
       <button type="button" onClick={onClose} className="rounded border border-white/30 px-3 py-2">닫기</button>
     </header>
     {failed ? <div role="status">
@@ -343,11 +343,6 @@ function Playfield({ stages }: { stages: Stage[] }) {
           }
           context.restore();
         }
-        if (!finalStage) {
-          context.font = "bold 28px sans-serif";
-          context.fillStyle = "#a6ffdb";
-          context.fillText("제출 완료!", width / 2, 184);
-        }
       }
       if (!paused && (!cleared || (!reduceMotion && clearTime < (finalStage ? 2.4 : 0.8)))) {
         frame = requestAnimationFrame(draw);
@@ -394,13 +389,9 @@ function Playfield({ stages }: { stages: Stage[] }) {
   }
 
   return <div className="flex min-h-0 flex-1 flex-col">
-    <p className="mb-2 shrink-0 text-sm" aria-live="polite">
-      {stageIndex + 1}/{stages.length} · {stage.name} 교수님 · 제출 {hits}/{requiredHits}
-    </p>
     <div className="grid min-h-0 flex-1 place-items-center [container-type:size]">
     <div className="relative w-[min(100cqw,150cqh)] overflow-hidden rounded">
     <canvas ref={canvas} width={width} height={height} tabIndex={0} aria-label="과제 제출 게임"
-      aria-describedby="break-game-controls"
       className="block aspect-[3/2] h-auto w-full touch-none rounded border border-white/20 focus-visible:outline-2 focus-visible:outline-white"
       onPointerMove={(event) => {
         const rect = event.currentTarget.parentElement!.getBoundingClientRect();
@@ -425,27 +416,27 @@ function Playfield({ stages }: { stages: Stage[] }) {
       onKeyUp={(event) => keys.current.delete(event.key)}
       onBlur={() => keys.current.clear()}
     />
-    {status === "ready" && <div className="pointer-events-none absolute inset-0 grid place-content-center rounded bg-black/65 px-4 text-center">
+    <p className="pointer-events-none absolute inset-x-2 top-2 text-center text-xs sm:text-sm" aria-live="polite">
+      {stageIndex + 1}/{stages.length} · 제출 {hits}/{requiredHits}
+    </p>
+    {status === "ready" && <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-2 bg-black/65 px-4 text-center">
       <p className="text-base font-bold text-white sm:text-2xl">
         교수님의 피드백은 피하고,<br />과제는 튕겨서 제출하세요.
       </p>
-      <p className="mt-2 text-sm font-semibold text-[#a6ffdb] sm:text-lg">졸업장은 셀프입니다!</p>
+      <p className="text-sm font-semibold text-[#a6ffdb] sm:text-lg">졸업장은 셀프입니다!</p>
+      <button type="button" onClick={startOrAdvance} className="pointer-events-auto rounded bg-[#ff655b] px-4 py-2 font-semibold text-[#17191f]">과제 발사</button>
     </div>}
-    {status === "complete" && finalStage && <div role="status" className="pointer-events-none absolute inset-0 grid place-content-center text-center">
-      <p className="rounded-lg bg-[#101219]/85 px-5 py-3 text-3xl font-black text-[#ffd77a] shadow-[0_0_32px_#ffd77a55] sm:text-5xl">졸업 성공!</p>
+    {status === "complete" && <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-2 text-center">
+      {finalStage && <p role="status" className="rounded-lg bg-[#101219]/85 px-5 py-3 text-3xl font-black text-[#ffd77a] shadow-[0_0_32px_#ffd77a55] sm:text-5xl">졸업 성공!</p>}
+      <button type="button" onClick={startOrAdvance} aria-label={finalStage ? undefined : "제출 완료, 다음 교수님"} className="pointer-events-auto rounded bg-[#ff655b] px-4 py-2 font-semibold text-[#17191f]">
+        {finalStage ? "다시 시작" : "제출 완료!"}
+      </button>
     </div>}
     {status === "lost" && <div role="status" className="pointer-events-none absolute inset-0 grid place-content-center rounded bg-black/75 text-center">
       <p className="text-3xl font-bold text-[#ff655b]">졸업 실패!</p>
       <p className="mt-2 text-sm text-white">첫 스테이지로 돌아갑니다.</p>
     </div>}
     </div>
-    </div>
-    <div className="shrink-0">
-    <p id="break-game-controls" className="my-2 text-sm text-white/75">← → 또는 마우스·터치로 이동. 스페이스로 과제 발사. 빨간 느낌표 피드백을 피하세요.</p>
-    {status === "complete" && <p role="status">{finalStage ? "모든 과제 제출 완료!" : "제출 완료!"}</p>}
-    {(status === "ready" || status === "complete") && <button type="button" onClick={startOrAdvance} className="mt-2 rounded bg-[#ff655b] px-4 py-2 font-semibold text-[#17191f]">
-      {status === "ready" ? "과제 발사" : status === "complete" && !finalStage ? "다음 교수님" : "다시 시작"}
-    </button>}
     </div>
   </div>;
 }

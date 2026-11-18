@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { ApiError, getApiBaseUrl } from "@/data/http/client";
+import { resolveApiImageUrl as resolveImageUrl } from "@/data/resolve-api-image-url";
 import { fetchProjectPage, fetchHashtagPage, fetchProjectDetail, type ProjectPageQuery, type ProjectDetailDto } from "@/data/datasources/projects";
 import type { PageResponse } from "@/types/api";
 import type { Project, Hashtag, ProjectDetail } from "@/types/projects";
@@ -40,12 +41,7 @@ export async function getProjectPage(query: ProjectPageQuery = {}): Promise<Page
         !["VISUAL", "INDUSTRIAL", "DS"].includes(project.type)) {
       throw new Error("Invalid project summary");
     }
-    let thumbnailUrl: string | null = null;
-    if (project.thumbnailUrl) {
-      const url = new URL(project.thumbnailUrl, `${getApiBaseUrl()}/`);
-      if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Invalid thumbnail URL");
-      thumbnailUrl = url.href;
-    }
+    const thumbnailUrl = resolveImageUrl(project.thumbnailUrl);
     return { id: project.id, title: project.title, designerId: project.designerId,
       designerName: project.designerName, designerEnglishName: project.designerEnglishName,
       type: project.type, thumbnailUrl };
@@ -83,7 +79,7 @@ export const getProjectDetail = cache(async (id: string): Promise<ProjectDetail 
   const files = detail.files.map(file => {
     if (typeof file.id !== "string" || !Number.isSafeInteger(file.priority) || file.priority < 0 ||
         (file.fileType !== "IMAGE" && file.fileType !== "VIDEO")) throw new Error("Invalid project file");
-    const url = resolveMediaUrl(file.url);
+    const url = file.fileType === "IMAGE" ? resolveImageUrl(file.url) : resolveMediaUrl(file.url);
     if (!url) throw new Error("Missing project file URL");
     let embedUrl: string | null = null;
     if (file.fileType === "VIDEO" && file.embedUrl) {
@@ -97,12 +93,12 @@ export const getProjectDetail = cache(async (id: string): Promise<ProjectDetail 
     id: detail.id, title: detail.title, type: detail.type, content: detail.content,
     url: resolveProjectUrl(detail.url),
     designer: { id: detail.designer.id, name: detail.designer.name, englishName: detail.designer.englishName,
-      image: resolveMediaUrl(icon?.url) },
+      image: resolveImageUrl(icon?.url) },
     hashtags: detail.hashtags.map(tag => {
       if (typeof tag.hashtagId !== "string" || typeof tag.hashtagName !== "string") throw new Error("Invalid project hashtag");
       return { id: tag.hashtagId, name: tag.hashtagName };
     }),
     files,
-    boothImageUrl: resolveMediaUrl(detail.boothImageUrl),
+    boothImageUrl: resolveImageUrl(detail.boothImageUrl),
   };
 });

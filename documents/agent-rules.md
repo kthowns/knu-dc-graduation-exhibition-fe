@@ -16,6 +16,10 @@
 
 ## Next.js와 검증
 
+- 라우트 전용 UI는 해당 라우트의 `_components/`에, 공용 UI는 `components/`에 둔다.
+- UI와 자체 동작 코드가 함께 바뀌는 독립 기능은 `features/` 아래에 모은다. 방명록 UI, 터미널, 가상 파일시스템, `brick`은 `features/guestbook/`에 둔다.
+- 데이터 라우트는 URL을 유지하는 `app/(data)/`에 모은다. 여러 화면이 쓰는 서버 API 호출과 응답 변환은 `data/`에서 관리한다.
+
 - 학습한 Next.js 관례를 그대로 가정하지 않는다. 설치된 `node_modules/next/dist/docs/`의 관련 가이드를 먼저 확인한다.
 - 현재 `next.config.ts`의 `cacheComponents`, `partialPrefetching` 설정을 고려한다.
 - URL별 데이터인 `params`, `searchParams`를 읽을 때 즉시 탐색 규칙과 Suspense 경계를 확인한다. URL에 의존하지 않는 화면 구조는 경계 밖에서 먼저 표시할 수 있도록 구성한다.
