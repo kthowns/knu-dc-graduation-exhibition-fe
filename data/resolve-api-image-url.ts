@@ -6,15 +6,8 @@ export function resolveApiImageUrl(value: string | null | undefined) {
 
   const cdn = requireCdnUrl();
 
-  let fileKey = parseFileKey(source);
-  if (process.env.CDN_PREPROCESS_URL === "true") {
-    fileKey = preprocessFileKey(fileKey);
-  }
+  const fileKey = parseFileKey(source);
   return `${cdn.replace(/\/+$/, "")}/${fileKey.replace(/^\/+/, "")}`;
-}
-
-function preprocessFileKey(key: string) {
-  return key.replace("/api/images", "");
 }
 
 function requireCdnUrl() {
