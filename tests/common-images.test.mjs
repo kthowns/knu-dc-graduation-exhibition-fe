@@ -31,7 +31,7 @@ function fixture(fetch) {
   return load("data/repositories/common-images.ts").getCommonImages;
 }
 
-const image = (id, priority, type = "EXHIBITION_VIEW") => ({ id, priority, type, name: `사진 ${id}`, url: `/api/images/${id}.jpg` });
+const image = (id, priority, type = "EXHIBITION_VIEW") => ({ id, priority, type, name: `사진 ${id}`, url: `${id}.jpg` });
 const page = (content, current = 0, hasNext = false) => Response.json({ data: { content, page: current, hasNext, size: 100, totalPages: hasNext ? 2 : 1, totalElements: content.length } });
 
 test("fetches every page for the selected type, preserves priority order and resolves relative image URLs", async () => {
@@ -46,7 +46,7 @@ test("fetches every page for the selected type, preserves priority order and res
     "https://backend.test/api/v1/common-images/exhibition-view?page=1&size=100",
   ]);
   assert.equal(images.map(item => item.id).join(","), "first,second");
-  assert.equal(images[0].url, "https://cdn.test/api/images/first.jpg");
+  assert.equal(images[0].url, "https://cdn.test/first.jpg");
 });
 
 test("making-process uses its own endpoint and accepts an empty page", async () => {
